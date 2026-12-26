@@ -8,233 +8,555 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root';
-import { Route as IndexRouteImport } from './routes/index';
-import { Route as DashboardRouteImport } from './routes/dashboard';
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password';
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt';
-import { Route as SignInRouteImport } from './routes/sign-in';
-import { Route as SignUpRouteImport } from './routes/sign-up';
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml';
-import { Route as SignInOtpRouteImport } from './routes/sign-in_.otp';
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$';
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfirmRouteImport } from './routes/confirm'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as NewRouteImport } from './routes/new'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as InviteTokenRouteImport } from './routes/invite/$token'
+import { Route as RTokenRouteImport } from './routes/r/$token'
+import { Route as TTripIdRouteImport } from './routes/t/$tripId'
+import { Route as TripsSlugRouteImport } from './routes/trips/$slug'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiPhotoIdRouteImport } from './routes/api/photo.$id'
+import { Route as TTripIdIndexRouteImport } from './routes/t/$tripId/index'
+import { Route as TTripIdBookingsRouteImport } from './routes/t/$tripId/bookings'
+import { Route as TTripIdFilesRouteImport } from './routes/t/$tripId/files'
+import { Route as TTripIdMoneyRouteImport } from './routes/t/$tripId/money'
+import { Route as TTripIdPackingRouteImport } from './routes/t/$tripId/packing'
+import { Route as TTripIdPeopleRouteImport } from './routes/t/$tripId/people'
+import { Route as TTripIdPhotosRouteImport } from './routes/t/$tripId/photos'
+import { Route as TTripIdPrintRouteImport } from './routes/t/$tripId/print'
+import { Route as TTripIdTodayRouteImport } from './routes/t/$tripId/today'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmRoute = ConfirmRouteImport.update({
+  id: '/confirm',
+  path: '/confirm',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewRoute = NewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignUpRoute = SignUpRouteImport.update({
   id: '/sign-up',
   path: '/sign-up',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport
-} as any);
-const SignInOtpRoute = SignInOtpRouteImport.update({
-  id: '/sign-in_/otp',
-  path: '/sign-in/otp',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RTokenRoute = RTokenRouteImport.update({
+  id: '/r/$token',
+  path: '/r/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TTripIdRoute = TTripIdRouteImport.update({
+  id: '/t/$tripId',
+  path: '/t/$tripId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripsSlugRoute = TripsSlugRouteImport.update({
+  id: '/trips/$slug',
+  path: '/trips/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport
-} as any);
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPhotoIdRoute = ApiPhotoIdRouteImport.update({
+  id: '/api/photo/$id',
+  path: '/api/photo/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TTripIdIndexRoute = TTripIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdBookingsRoute = TTripIdBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdFilesRoute = TTripIdFilesRouteImport.update({
+  id: '/files',
+  path: '/files',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdMoneyRoute = TTripIdMoneyRouteImport.update({
+  id: '/money',
+  path: '/money',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdPackingRoute = TTripIdPackingRouteImport.update({
+  id: '/packing',
+  path: '/packing',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdPeopleRoute = TTripIdPeopleRouteImport.update({
+  id: '/people',
+  path: '/people',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdPhotosRoute = TTripIdPhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdPrintRoute = TTripIdPrintRouteImport.update({
+  id: '/print',
+  path: '/print',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdTodayRoute = TTripIdTodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => TTripIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/': typeof IndexRoute
+  '/confirm': typeof ConfirmRoute
+  '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/new': typeof NewRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/r/$token': typeof RTokenRoute
+  '/t/$tripId': typeof TTripIdRouteWithChildren
+  '/trips/$slug': typeof TripsSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/photo/$id': typeof ApiPhotoIdRoute
+  '/t/$tripId/bookings': typeof TTripIdBookingsRoute
+  '/t/$tripId/files': typeof TTripIdFilesRoute
+  '/t/$tripId/money': typeof TTripIdMoneyRoute
+  '/t/$tripId/packing': typeof TTripIdPackingRoute
+  '/t/$tripId/people': typeof TTripIdPeopleRoute
+  '/t/$tripId/photos': typeof TTripIdPhotosRoute
+  '/t/$tripId/print': typeof TTripIdPrintRoute
+  '/t/$tripId/today': typeof TTripIdTodayRoute
+  '/t/$tripId/': typeof TTripIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  '/': typeof IndexRoute
+  '/confirm': typeof ConfirmRoute
+  '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/new': typeof NewRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/r/$token': typeof RTokenRoute
+  '/trips/$slug': typeof TripsSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/photo/$id': typeof ApiPhotoIdRoute
+  '/t/$tripId/bookings': typeof TTripIdBookingsRoute
+  '/t/$tripId/files': typeof TTripIdFilesRoute
+  '/t/$tripId/money': typeof TTripIdMoneyRoute
+  '/t/$tripId/packing': typeof TTripIdPackingRoute
+  '/t/$tripId/people': typeof TTripIdPeopleRoute
+  '/t/$tripId/photos': typeof TTripIdPhotosRoute
+  '/t/$tripId/print': typeof TTripIdPrintRoute
+  '/t/$tripId/today': typeof TTripIdTodayRoute
+  '/t/$tripId': typeof TTripIdIndexRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
-  '/dashboard': typeof DashboardRoute;
-  '/forgot-password': typeof ForgotPasswordRoute;
-  '/robots.txt': typeof RobotsDottxtRoute;
-  '/sign-in': typeof SignInRoute;
-  '/sign-up': typeof SignUpRoute;
-  '/sitemap.xml': typeof SitemapDotxmlRoute;
-  '/sign-in_/otp': typeof SignInOtpRoute;
-  '/api/auth/$': typeof ApiAuthSplatRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/confirm': typeof ConfirmRoute
+  '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/new': typeof NewRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/r/$token': typeof RTokenRoute
+  '/t/$tripId': typeof TTripIdRouteWithChildren
+  '/trips/$slug': typeof TripsSlugRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/photo/$id': typeof ApiPhotoIdRoute
+  '/t/$tripId/bookings': typeof TTripIdBookingsRoute
+  '/t/$tripId/files': typeof TTripIdFilesRoute
+  '/t/$tripId/money': typeof TTripIdMoneyRoute
+  '/t/$tripId/packing': typeof TTripIdPackingRoute
+  '/t/$tripId/people': typeof TTripIdPeopleRoute
+  '/t/$tripId/photos': typeof TTripIdPhotosRoute
+  '/t/$tripId/print': typeof TTripIdPrintRoute
+  '/t/$tripId/today': typeof TTripIdTodayRoute
+  '/t/$tripId/': typeof TTripIdIndexRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirm'
     | '/dashboard'
     | '/forgot-password'
+    | '/new'
     | '/robots.txt'
     | '/sign-in'
     | '/sign-up'
     | '/sitemap.xml'
-    | '/sign-in/otp'
-    | '/api/auth/$';
-  fileRoutesByTo: FileRoutesByTo;
+    | '/invite/$token'
+    | '/r/$token'
+    | '/t/$tripId'
+    | '/trips/$slug'
+    | '/api/auth/$'
+    | '/api/photo/$id'
+    | '/t/$tripId/bookings'
+    | '/t/$tripId/files'
+    | '/t/$tripId/money'
+    | '/t/$tripId/packing'
+    | '/t/$tripId/people'
+    | '/t/$tripId/photos'
+    | '/t/$tripId/print'
+    | '/t/$tripId/today'
+    | '/t/$tripId/'
+  fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirm'
     | '/dashboard'
     | '/forgot-password'
+    | '/new'
     | '/robots.txt'
     | '/sign-in'
     | '/sign-up'
     | '/sitemap.xml'
-    | '/sign-in/otp'
-    | '/api/auth/$';
+    | '/invite/$token'
+    | '/r/$token'
+    | '/trips/$slug'
+    | '/api/auth/$'
+    | '/api/photo/$id'
+    | '/t/$tripId/bookings'
+    | '/t/$tripId/files'
+    | '/t/$tripId/money'
+    | '/t/$tripId/packing'
+    | '/t/$tripId/people'
+    | '/t/$tripId/photos'
+    | '/t/$tripId/print'
+    | '/t/$tripId/today'
+    | '/t/$tripId'
   id:
     | '__root__'
     | '/'
+    | '/confirm'
     | '/dashboard'
     | '/forgot-password'
+    | '/new'
     | '/robots.txt'
     | '/sign-in'
     | '/sign-up'
     | '/sitemap.xml'
-    | '/sign-in_/otp'
-    | '/api/auth/$';
-  fileRoutesById: FileRoutesById;
+    | '/invite/$token'
+    | '/r/$token'
+    | '/t/$tripId'
+    | '/trips/$slug'
+    | '/api/auth/$'
+    | '/api/photo/$id'
+    | '/t/$tripId/bookings'
+    | '/t/$tripId/files'
+    | '/t/$tripId/money'
+    | '/t/$tripId/packing'
+    | '/t/$tripId/people'
+    | '/t/$tripId/photos'
+    | '/t/$tripId/print'
+    | '/t/$tripId/today'
+    | '/t/$tripId/'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  DashboardRoute: typeof DashboardRoute;
-  ForgotPasswordRoute: typeof ForgotPasswordRoute;
-  RobotsDottxtRoute: typeof RobotsDottxtRoute;
-  SignInRoute: typeof SignInRoute;
-  SignUpRoute: typeof SignUpRoute;
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
-  SignInOtpRoute: typeof SignInOtpRoute;
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
+  IndexRoute: typeof IndexRoute
+  ConfirmRoute: typeof ConfirmRoute
+  DashboardRoute: typeof DashboardRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  NewRoute: typeof NewRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SignInRoute: typeof SignInRoute
+  SignUpRoute: typeof SignUpRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  InviteTokenRoute: typeof InviteTokenRoute
+  RTokenRoute: typeof RTokenRoute
+  TTripIdRoute: typeof TTripIdRouteWithChildren
+  TripsSlugRoute: typeof TripsSlugRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiPhotoIdRoute: typeof ApiPhotoIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirm': {
+      id: '/confirm'
+      path: '/confirm'
+      fullPath: '/confirm'
+      preLoaderRoute: typeof ConfirmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
-      id: '/dashboard';
-      path: '/dashboard';
-      fullPath: '/dashboard';
-      preLoaderRoute: typeof DashboardRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/forgot-password': {
-      id: '/forgot-password';
-      path: '/forgot-password';
-      fullPath: '/forgot-password';
-      preLoaderRoute: typeof ForgotPasswordRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new': {
+      id: '/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
-      id: '/robots.txt';
-      path: '/robots.txt';
-      fullPath: '/robots.txt';
-      preLoaderRoute: typeof RobotsDottxtRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in': {
-      id: '/sign-in';
-      path: '/sign-in';
-      fullPath: '/sign-in';
-      preLoaderRoute: typeof SignInRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-up': {
-      id: '/sign-up';
-      path: '/sign-up';
-      fullPath: '/sign-up';
-      preLoaderRoute: typeof SignUpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
-      id: '/sitemap.xml';
-      path: '/sitemap.xml';
-      fullPath: '/sitemap.xml';
-      preLoaderRoute: typeof SitemapDotxmlRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/sign-in_/otp': {
-      id: '/sign-in_/otp';
-      path: '/sign-in/otp';
-      fullPath: '/sign-in/otp';
-      preLoaderRoute: typeof SignInOtpRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/r/$token': {
+      id: '/r/$token'
+      path: '/r/$token'
+      fullPath: '/r/$token'
+      preLoaderRoute: typeof RTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/t/$tripId': {
+      id: '/t/$tripId'
+      path: '/t/$tripId'
+      fullPath: '/t/$tripId'
+      preLoaderRoute: typeof TTripIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trips/$slug': {
+      id: '/trips/$slug'
+      path: '/trips/$slug'
+      fullPath: '/trips/$slug'
+      preLoaderRoute: typeof TripsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
-      id: '/api/auth/$';
-      path: '/api/auth/$';
-      fullPath: '/api/auth/$';
-      preLoaderRoute: typeof ApiAuthSplatRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/photo/$id': {
+      id: '/api/photo/$id'
+      path: '/api/photo/$id'
+      fullPath: '/api/photo/$id'
+      preLoaderRoute: typeof ApiPhotoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/t/$tripId/': {
+      id: '/t/$tripId/'
+      path: '/'
+      fullPath: '/t/$tripId/'
+      preLoaderRoute: typeof TTripIdIndexRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/bookings': {
+      id: '/t/$tripId/bookings'
+      path: '/bookings'
+      fullPath: '/t/$tripId/bookings'
+      preLoaderRoute: typeof TTripIdBookingsRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/files': {
+      id: '/t/$tripId/files'
+      path: '/files'
+      fullPath: '/t/$tripId/files'
+      preLoaderRoute: typeof TTripIdFilesRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/money': {
+      id: '/t/$tripId/money'
+      path: '/money'
+      fullPath: '/t/$tripId/money'
+      preLoaderRoute: typeof TTripIdMoneyRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/packing': {
+      id: '/t/$tripId/packing'
+      path: '/packing'
+      fullPath: '/t/$tripId/packing'
+      preLoaderRoute: typeof TTripIdPackingRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/people': {
+      id: '/t/$tripId/people'
+      path: '/people'
+      fullPath: '/t/$tripId/people'
+      preLoaderRoute: typeof TTripIdPeopleRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/photos': {
+      id: '/t/$tripId/photos'
+      path: '/photos'
+      fullPath: '/t/$tripId/photos'
+      preLoaderRoute: typeof TTripIdPhotosRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/print': {
+      id: '/t/$tripId/print'
+      path: '/print'
+      fullPath: '/t/$tripId/print'
+      preLoaderRoute: typeof TTripIdPrintRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/today': {
+      id: '/t/$tripId/today'
+      path: '/today'
+      fullPath: '/t/$tripId/today'
+      preLoaderRoute: typeof TTripIdTodayRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
   }
 }
 
+interface TTripIdRouteChildren {
+  TTripIdBookingsRoute: typeof TTripIdBookingsRoute
+  TTripIdFilesRoute: typeof TTripIdFilesRoute
+  TTripIdMoneyRoute: typeof TTripIdMoneyRoute
+  TTripIdPackingRoute: typeof TTripIdPackingRoute
+  TTripIdPeopleRoute: typeof TTripIdPeopleRoute
+  TTripIdPhotosRoute: typeof TTripIdPhotosRoute
+  TTripIdPrintRoute: typeof TTripIdPrintRoute
+  TTripIdTodayRoute: typeof TTripIdTodayRoute
+  TTripIdIndexRoute: typeof TTripIdIndexRoute
+}
+
+const TTripIdRouteChildren: TTripIdRouteChildren = {
+  TTripIdBookingsRoute: TTripIdBookingsRoute,
+  TTripIdFilesRoute: TTripIdFilesRoute,
+  TTripIdMoneyRoute: TTripIdMoneyRoute,
+  TTripIdPackingRoute: TTripIdPackingRoute,
+  TTripIdPeopleRoute: TTripIdPeopleRoute,
+  TTripIdPhotosRoute: TTripIdPhotosRoute,
+  TTripIdPrintRoute: TTripIdPrintRoute,
+  TTripIdTodayRoute: TTripIdTodayRoute,
+  TTripIdIndexRoute: TTripIdIndexRoute,
+}
+
+const TTripIdRouteWithChildren =
+  TTripIdRoute._addFileChildren(TTripIdRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfirmRoute: ConfirmRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  NewRoute: NewRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignInRoute: SignInRoute,
   SignUpRoute: SignUpRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  SignInOtpRoute: SignInOtpRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute
-};
+  InviteTokenRoute: InviteTokenRoute,
+  RTokenRoute: RTokenRoute,
+  TTripIdRoute: TTripIdRouteWithChildren,
+  TripsSlugRoute: TripsSlugRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPhotoIdRoute: ApiPhotoIdRoute,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from './router.tsx';
-import type { createStart } from '@tanstack/react-start';
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
 declare module '@tanstack/react-start' {
   interface Register {
-    ssr: true;
-    router: Awaited<ReturnType<typeof getRouter>>;
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }

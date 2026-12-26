@@ -1,0 +1,194 @@
+{
+  "detour": 1,
+  "about": "Sample trip. The people, places to stay, and restaurants are made up. Streets, stations, and sights are real.",
+  "name": "9 days in Portugal by train",
+  "summary": "Porto to the Alentejo with 4 people, 6 trains, and 1 bad knee. We sat on the left side to Pinhão. Sit on the right.",
+  "timeZone": "Europe/Lisbon",
+  "currency": "USD",
+  "rates": { "EUR": "1.09" },
+  "getAroundBy": "transit",
+  "travelers": [
+    { "id": "nell", "name": "Nell", "role": "planner", "about": "Made the trip. Reads timetables for fun." },
+    { "id": "walt", "name": "Walt", "about": "Nell's dad, 71. Retired bridge inspector. Left knee is not on vacation." },
+    { "id": "dara", "name": "Dara", "about": "Will walk an extra mile to avoid a line." },
+    { "id": "priya", "name": "Priya", "about": "Books the table, then asks if anyone is hungry." }
+  ],
+  "rides": [
+    { "id": "to-pinhao", "name": "Douro line to Pinhão", "mode": "train", "from": "Porto São Bento", "departs": ["2026-05-11", "9:20 AM"], "to": "Pinhão", "arrives": ["2026-05-11", "11:50 AM"], "booking": "PT-DEMO-4471", "note": "No reserved seats. River is on the right after Pala." },
+    { "id": "to-campanha", "name": "Douro line back to Porto", "mode": "train", "from": "Pinhão", "departs": ["2026-05-12", "9:05 AM"], "to": "Porto Campanhã", "arrives": ["2026-05-12", "11:25 AM"], "booking": "PT-DEMO-4472" },
+    { "id": "to-coimbra", "name": "Intercity to Coimbra", "mode": "train", "from": "Porto Campanhã", "departs": ["2026-05-12", "1:05 PM"], "to": "Coimbra-B", "arrives": ["2026-05-12", "2:10 PM"], "booking": "PT-DEMO-5120" },
+    { "id": "to-lisbon", "name": "Intercity to Lisbon", "mode": "train", "from": "Coimbra-B", "departs": ["2026-05-13", "2:10 PM"], "to": "Lisboa Santa Apolónia", "arrives": ["2026-05-13", "4:15 PM"], "booking": "PT-DEMO-5133" },
+    { "id": "to-sintra", "name": "Suburban train to Sintra", "mode": "train", "from": "Lisboa Rossio", "departs": ["2026-05-15", "8:40 AM"], "to": "Sintra", "arrives": ["2026-05-15", "9:20 AM"], "note": "Tap in with the green card. Walt will want to talk to the machine." },
+    { "id": "to-evora", "name": "Intercity to Évora", "mode": "train", "from": "Lisboa Entrecampos", "departs": ["2026-05-16", "9:10 AM"], "to": "Évora", "arrives": ["2026-05-16", "10:40 AM"], "booking": "PT-DEMO-6602" }
+  ],
+  "stays": [
+    { "name": "Casa do Carril (fictional)", "address": "Rua do Carril Inventado 14, Porto", "at": [41.1439, -8.6128], "checkIn": ["2026-05-09", "3:00 PM"], "checkOut": ["2026-05-11", "10:00 AM"], "booking": "DEMO-CC-2091", "note": "Key box code comes by text.", "privateNote": true },
+    { "name": "Quinta da Curva Lenta (fictional)", "address": "Estrada da Curva Lenta 3, Pinhão", "at": [41.1899, -7.5423], "checkIn": ["2026-05-11", "3:00 PM"], "checkOut": ["2026-05-12", "11:00 AM"], "booking": "DEMO-QC-118" },
+    { "name": "Pensão Tinteiro (fictional)", "address": "Rua do Tinteiro 8, Coimbra", "at": [40.2092, -8.4291], "checkIn": ["2026-05-12", "2:00 PM"], "checkOut": ["2026-05-13", "11:00 AM"], "booking": "DEMO-PT-77" },
+    { "name": "Largo Sossego Apartments (fictional)", "address": "Largo do Sossego 21, Lisbon", "at": [38.7137, -9.1306], "checkIn": ["2026-05-13", "4:00 PM"], "checkOut": ["2026-05-16", "10:00 AM"], "booking": "DEMO-LS-3308" },
+    { "name": "Pátio das Andorinhas (fictional)", "address": "Travessa das Andorinhas 5, Évora", "at": [38.5721, -7.9101], "checkIn": ["2026-05-16", "2:00 PM"], "checkOut": ["2026-05-18", "11:00 AM"], "booking": "DEMO-PA-450" }
+  ],
+  "days": [
+    {
+      "date": "2026-05-09",
+      "title": "Porto, on no sleep",
+      "note": "Nobody slept on the plane, so the rule was: stay outside until dinner.",
+      "starts": "10:00 AM",
+      "stops": [
+        { "name": "Aeroporto metro station", "kind": "station", "at": [41.2371, -8.6699], "minutes": 15, "fixed": "10:15 AM", "by": "nell" },
+        { "name": "Drop bags", "kind": "stay", "at": [41.1439, -8.6128], "minutes": 20, "how": "transit", "travelMinutes": 40, "by": "nell" },
+        { "name": "Capela das Almas", "at": [41.1495, -8.6059], "minutes": 20, "by": "priya", "yes": ["priya", "nell", "dara"], "note": "Cross the street before you look up. The tiles need the distance.", "photo": { "file": "pt-almas", "alt": "A woman walks past a tall wall of blue and white painted tiles on the Capela das Almas in Porto", "caption": "Capela das Almas", "credit": "Diego Delso, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 2101, "focus": "30% 88%" } },
+        { "name": "Tasca da Dona Benta (fictional)", "kind": "food", "at": [41.1478, -8.6055], "minutes": 75, "meal": "lunch", "by": "priya", "note": "Order the soup. Then order it again." },
+        { "name": "São Bento station", "at": [41.1456, -8.6103], "minutes": 30, "by": "nell", "yes": ["nell", "walt", "priya", "dara"], "note": "20,000 tiles and the 2:15 to Braga. Nell cried a little and denies it.", "photo": { "file": "pt-sao-bento", "alt": "The bright entrance hall of São Bento station with blue tile murals, a tall arched window, and travelers crossing the floor", "caption": "São Bento station", "credit": "Ray in Manila, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1183 } },
+        { "name": "Dom Luís I Bridge, upper deck", "at": [41.1399, -8.6094], "minutes": 40, "by": "walt", "yes": ["walt", "nell", "dara", "priya"], "star": ["walt"], "note": "Walt: \"Rivets, not welds. Look at that. Look at it.\" We looked at it for 40 minutes.", "photo": { "file": "pt-dom-luis", "alt": "The two-deck iron arch of the Dom Luís I Bridge crossing the green Douro toward the red roofs of Porto", "caption": "Dom Luís I Bridge", "credit": "Diego Delso, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 988 }, "beside": [{ "kind": "town", "name": "Sé", "at": [41.1428, -8.6112] }] },
+        { "name": "Cais da Ribeira", "at": [41.1405, -8.6119], "minutes": 75, "by": "dara", "yes": ["dara", "nell", "priya"], "note": "Down the stairs by the bridge. Walt took the funicular and won.", "photo": { "file": "pt-ribeira", "alt": "A row of narrow tiled houses with iron balconies in red, white, and yellow under a clear blue sky at Cais da Ribeira", "caption": "Cais da Ribeira", "credit": "Lark Ascending, public domain, via Wikimedia Commons", "width": 1600, "height": 842 }, "beside": [{ "kind": "river", "name": "Douro", "at": [41.1391, -8.6112] }] },
+        { "name": "Showers. No lying down.", "kind": "stay", "at": [41.1439, -8.6128], "minutes": 90, "by": "nell", "note": "Dara lay down." },
+        { "name": "O Polvo Pontual (fictional)", "kind": "food", "at": [41.1413, -8.6152], "minutes": 90, "meal": "dinner", "by": "priya", "note": "Asleep in the chairs by 9. Good octopus, we are told." }
+      ]
+    },
+    {
+      "date": "2026-05-10",
+      "title": "Out to the Atlantic and back",
+      "note": "Sunday. Nothing opens, which turned out to be the point.",
+      "starts": "9:30 AM",
+      "stops": [
+        { "name": "Breakfast at the house", "kind": "stay", "at": [41.1439, -8.6128], "minutes": 45, "by": "nell" },
+        { "name": "Jardim do Passeio Alegre", "kind": "outdoors", "at": [41.1484, -8.6711], "minutes": 40, "how": "transit", "by": "dara", "note": "Bus 500 along the river. Top deck, front row, no regrets.", "beside": [{ "kind": "river", "name": "Douro", "at": [41.1452, -8.6440] }] },
+        { "name": "Felgueiras Lighthouse", "at": [41.1467, -8.6779], "minutes": 50, "by": "walt", "yes": ["walt", "nell", "dara"], "no": ["priya"], "note": "Priya voted no because of the wind. Priya was right about the wind.", "photo": { "file": "pt-foz", "alt": "The small stone Felgueiras Lighthouse at the end of its pier, with green water and white foam rushing past", "caption": "Felgueiras Lighthouse", "credit": "Arjen Rienks, CC BY-SA 2.0, via Wikimedia Commons", "width": 1600, "height": 1200 }, "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [41.1450, -8.6850] }] },
+        { "name": "Marisqueira Vento Norte (fictional)", "kind": "food", "at": [41.1532, -8.6749], "minutes": 80, "meal": "lunch", "by": "priya" },
+        { "name": "Cais de Gaia", "at": [41.1379, -8.6135], "minutes": 70, "how": "transit", "by": "nell", "note": "The good view of Porto is from the side that is not Porto.", "photo": { "file": "pt-gaia", "alt": "The old houses of Porto climbing the far bank of the Douro, seen from Cais de Gaia under a wide sky", "caption": "Cais de Gaia", "credit": "Diego Delso, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 752 }, "beside": [{ "kind": "river", "name": "Douro", "at": [41.1391, -8.6112] }] },
+        { "name": "Adega Três Barcos cellar visit (fictional)", "kind": "food", "at": [41.1361, -8.6147], "minutes": 60, "fixed": "4:30 PM", "by": "dara", "yes": ["dara", "priya"], "note": "Walt asked how they lift the barrels. We got the long tour." },
+        { "name": "Jardim do Morro", "kind": "outdoors", "at": [41.1377, -8.6089], "minutes": 50, "by": "dara", "note": "Bring a sweater. Everyone else in Porto also has this idea." },
+        { "name": "Casa do Forno Alto (fictional)", "kind": "food", "at": [41.1421, -8.6140], "minutes": 85, "meal": "dinner", "by": "priya" }
+      ]
+    },
+    {
+      "date": "2026-05-11",
+      "title": "The slow train up the Douro",
+      "note": "2 and a half hours on the train, and nobody looked at a phone after the first tunnel.",
+      "starts": "8:45 AM",
+      "stops": [
+        { "name": "Porto São Bento, platform", "kind": "station", "at": [41.1456, -8.6103], "minutes": 25, "by": "nell", "note": "Be early. The right side fills first." },
+        { "name": "Pinhão station", "at": [41.1906, -7.5462], "minutes": 35, "ride": "to-pinhao", "by": "nell", "yes": ["nell", "walt", "priya"], "star": ["nell"], "note": "The whole harvest is painted on the wall, panel by panel. Nell read all 24.", "photo": { "file": "pt-pinhao-station", "alt": "White wall and green doors of Pinhão station, with framed blue tile pictures of the Douro harvest between them", "caption": "Pinhão station", "credit": "lumoplank, CC0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "river", "name": "Douro", "at": [41.1030, -8.0300] }, { "kind": "hills", "name": "Serra do Marão", "at": [41.2480, -7.8870] }] },
+        { "name": "Taberna do Cais Velho (fictional)", "kind": "food", "at": [41.1897, -7.5447], "minutes": 80, "meal": "lunch", "by": "priya" },
+        { "name": "Casal de Loivos viewpoint", "kind": "outdoors", "at": [41.1985, -7.5321], "minutes": 60, "how": "car", "travelMinutes": 15, "by": "dara", "yes": ["dara", "nell", "priya", "walt"], "note": "We took a taxi up and walked down. In that order, please.", "photo": { "file": "pt-pinhao", "alt": "Terraced vineyards above a bend of the Douro, with the red roofs of Pinhão down by the water", "caption": "Pinhão from the terraces", "credit": "peuplier from Switzerland Suisse romande, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1068 }, "beside": [{ "kind": "woods", "name": "Vineyards", "at": [41.1960, -7.5480] }] },
+        { "name": "River boat from Pinhão pier", "at": [41.1889, -7.5457], "minutes": 60, "fixed": "4:45 PM", "how": "walk", "travelMinutes": 50, "by": "walt", "note": "1 hour, upstream and back. Walt steered for a minute.", "beside": [{ "kind": "river", "name": "Douro", "at": [41.1880, -7.5480] }] },
+        { "name": "Dinner at the quinta", "kind": "stay", "at": [41.1899, -7.5423], "minutes": 120, "meal": "dinner", "by": "priya" }
+      ]
+    },
+    {
+      "date": "2026-05-12",
+      "title": "2 trains and a university",
+      "note": "This was the day we fought about. The first draft had 8 stops after lunch.",
+      "starts": "8:30 AM",
+      "stops": [
+        { "name": "Pinhão, platform", "kind": "station", "at": [41.1906, -7.5462], "minutes": 20, "by": "nell" },
+        { "name": "Porto Campanhã", "kind": "station", "at": [41.1488, -8.5855], "minutes": 10, "ride": "to-campanha", "by": "nell", "beside": [{ "kind": "river", "name": "Douro", "at": [41.1030, -8.0300] }] },
+        { "name": "Balcão da Plataforma (fictional)", "kind": "food", "at": [41.1496, -8.5846], "minutes": 40, "meal": "lunch", "by": "priya", "note": "40 minutes to eat a sandwich the size of a shoe." },
+        { "name": "Porto Campanhã, platform", "kind": "station", "at": [41.1488, -8.5855], "minutes": 5, "by": "nell" },
+        { "name": "Coimbra-B", "kind": "station", "at": [40.2253, -8.4407], "minutes": 10, "ride": "to-coimbra", "by": "nell", "beside": [{ "kind": "water", "name": "Ria de Aveiro", "at": [40.6800, -8.7000] }] },
+        { "name": "Coimbra University courtyard", "at": [40.2074, -8.4262], "minutes": 75, "how": "car", "travelMinutes": 15, "by": "dara", "yes": ["dara", "priya", "nell"], "note": "Students in capes, in this heat. Respect.", "photo": { "file": "pt-coimbra", "alt": "The clock tower and arcades of the old university around the wide stone courtyard in Coimbra, under a deep blue sky", "caption": "University of Coimbra", "credit": "Berthold Werner, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 1189 }, "beside": [{ "kind": "river", "name": "Mondego", "at": [40.2070, -8.4330] }] },
+        { "name": "Sé Velha", "at": [40.2089, -8.4271], "minutes": 40, "by": "walt", "yes": ["walt", "nell"], "no": ["dara"], "closes": "6:00 PM", "note": "Walt: \"It's a castle with a cross on it.\" He is not wrong.", "photo": { "file": "pt-coimbra-se", "alt": "The honey-colored battlements and tiled lantern tower of the Sé Velha in Coimbra against thin white clouds", "caption": "Sé Velha, Coimbra", "credit": "Berthold Werner, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 900 } },
+        { "name": "Coffee, feet up", "kind": "food", "at": [40.2094, -8.4288], "minutes": 60, "by": "walt" },
+        { "name": "Cozinha do Capelo (fictional)", "kind": "food", "at": [40.2100, -8.4302], "minutes": 95, "meal": "dinner", "by": "priya", "note": "Someone started singing at 8. We stayed for all of it." }
+      ]
+    },
+    {
+      "date": "2026-05-13",
+      "title": "Garden, river, Lisbon by evening",
+      "starts": "9:30 AM",
+      "stops": [
+        { "name": "Coimbra Botanical Garden", "kind": "outdoors", "at": [40.2050, -8.4234], "minutes": 60, "by": "priya", "note": "The bamboo part. Go to the bamboo part." },
+        { "name": "Pedro e Inês footbridge", "at": [40.2010, -8.4270], "minutes": 30, "by": "walt", "note": "The 2 halves miss each other in the middle, on purpose. Walt needed a minute.", "beside": [{ "kind": "river", "name": "Mondego", "at": [40.2015, -8.4285] }] },
+        { "name": "Mesa do Rio (fictional)", "kind": "food", "at": [40.2036, -8.4297], "minutes": 70, "meal": "lunch", "by": "priya" },
+        { "name": "Coimbra-B, platform", "kind": "station", "at": [40.2253, -8.4407], "minutes": 10, "how": "car", "travelMinutes": 15, "by": "nell" },
+        { "name": "Lisboa Santa Apolónia", "kind": "station", "at": [38.7139, -9.1227], "minutes": 15, "ride": "to-lisbon", "by": "nell", "beside": [{ "kind": "river", "name": "Tagus", "at": [38.9500, -8.9400] }] },
+        { "name": "Keys and showers", "kind": "stay", "at": [38.7137, -9.1306], "minutes": 60, "by": "nell" },
+        { "name": "Miradouro de Santa Luzia", "kind": "outdoors", "at": [38.7116, -9.1303], "minutes": 60, "by": "priya", "yes": ["priya", "nell", "dara", "walt"], "note": "Roofs, river, 1 guitar. Fine. It's as good as they say.", "photo": { "file": "pt-alfama", "alt": "Red roofs and white houses of Alfama below the monastery of São Vicente de Fora, seen from the viewpoints near Santa Luzia", "caption": "Alfama, Lisbon", "credit": "Ingo Mehling, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "river", "name": "Tagus", "at": [38.7080, -9.1230] }] },
+        { "name": "Casa da Escadinha (fictional)", "kind": "food", "at": [38.7121, -9.1287], "minutes": 90, "meal": "dinner", "by": "dara" }
+      ]
+    },
+    {
+      "date": "2026-05-14",
+      "title": "Belém before the buses",
+      "note": "First in line at the monastery. Dara has never been so happy.",
+      "starts": "8:30 AM",
+      "stops": [
+        { "name": "Coffee downstairs", "kind": "stay", "at": [38.7137, -9.1306], "minutes": 20, "by": "nell" },
+        { "name": "Jerónimos Monastery", "at": [38.6979, -9.2068], "minutes": 90, "how": "transit", "opens": "9:30 AM", "closes": "6:00 PM", "by": "nell", "yes": ["nell", "priya", "walt"], "note": "Upstairs first, while everyone else is still taking pictures of downstairs.", "photo": { "file": "pt-jeronimos", "alt": "Two stories of carved limestone arches around the green lawn of the Jerónimos cloister in Belém", "caption": "Jerónimos Monastery", "credit": "Jakub Hałun, CC BY 4.0, via Wikimedia Commons", "width": 1600, "height": 1061 }, "beside": [{ "kind": "river", "name": "Tagus", "at": [38.6990, -9.1700] }] },
+        { "name": "Pastelaria Canela Fina (fictional)", "kind": "food", "at": [38.6972, -9.2035], "minutes": 30, "by": "priya", "note": "6 tarts for 4 people. There was a negotiation." },
+        { "name": "Belém Tower", "at": [38.6916, -9.2160], "minutes": 50, "by": "walt", "yes": ["walt", "dara"], "note": "We stayed outside. The line was longer than the tower.", "photo": { "file": "pt-belem", "alt": "Belém Tower, a white stone river fort with rounded turrets, standing at the edge of the blue Tagus", "caption": "Belém Tower", "credit": "Berthold Werner, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1178 }, "beside": [{ "kind": "river", "name": "Tagus", "at": [38.6890, -9.2100] }] },
+        { "name": "Quiosque da Maré (fictional)", "kind": "food", "at": [38.6950, -9.2010], "minutes": 60, "meal": "lunch", "by": "priya" },
+        { "name": "Nap. Not negotiable.", "kind": "stay", "at": [38.7137, -9.1306], "minutes": 100, "how": "transit", "by": "walt" },
+        { "name": "Miradouro da Graça", "kind": "outdoors", "at": [38.7163, -9.1315], "minutes": 60, "by": "dara", "note": "Up the hill for the view, up again for the ice cream." },
+        { "name": "Tasca do Elétrico (fictional)", "kind": "food", "at": [38.7170, -9.1300], "minutes": 100, "meal": "dinner", "by": "priya" }
+      ]
+    },
+    {
+      "date": "2026-05-15",
+      "title": "Sintra, then the edge of Europe",
+      "note": "2 big things. The first version had 4, and the ribbon folded over at 11 PM.",
+      "starts": "8:15 AM",
+      "stops": [
+        { "name": "Lisboa Rossio, platform", "kind": "station", "at": [38.7143, -9.1407], "minutes": 15, "by": "nell" },
+        { "name": "Sintra station", "kind": "station", "at": [38.7990, -9.3863], "minutes": 10, "ride": "to-sintra", "by": "nell" },
+        { "name": "Pena Palace", "at": [38.7876, -9.3906], "minutes": 150, "how": "transit", "travelMinutes": 25, "fixed": "10:30 AM", "by": "priya", "yes": ["priya", "nell", "walt"], "no": ["dara"], "star": ["priya"], "note": "Like someone let a child pick the colors and then paid for it. Priya's star. No arguments.", "photo": { "file": "pt-pena", "alt": "Yellow and red towers of Pena Palace above gray stone bastions, framed by dark green trees", "caption": "Pena Palace, Sintra", "credit": "Londonjackbooks, CC0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "woods", "name": "Serra de Sintra", "at": [38.7920, -9.3990] }] },
+        { "name": "Cantina da Serra (fictional)", "kind": "food", "at": [38.7970, -9.3902], "minutes": 70, "meal": "lunch", "how": "transit", "travelMinutes": 20, "by": "priya" },
+        { "name": "Cabo da Roca", "kind": "outdoors", "at": [38.7804, -9.4989], "minutes": 60, "how": "transit", "travelMinutes": 40, "by": "dara", "yes": ["dara", "nell", "walt"], "no": ["priya"], "note": "Next stop, New Jersey.", "photo": { "file": "pt-roca", "alt": "A stone path along the cliff at Cabo da Roca, with the white lighthouse on the hill and the Atlantic far below", "caption": "Cabo da Roca", "credit": "Berthold Werner, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1053 }, "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [38.7750, -9.5300] }] },
+        { "name": "Back through Sintra", "kind": "station", "at": [38.7990, -9.3863], "minutes": 15, "how": "transit", "travelMinutes": 40, "by": "nell" },
+        { "name": "Balcão Azul (fictional)", "kind": "food", "at": [38.7132, -9.1372], "minutes": 90, "meal": "dinner", "how": "train", "travelMinutes": 45, "by": "dara" }
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "title": "East, into the heat",
+      "starts": "8:30 AM",
+      "stops": [
+        { "name": "Lisboa Entrecampos, platform", "kind": "station", "at": [38.7447, -9.1487], "minutes": 20, "fixed": "8:45 AM", "by": "nell" },
+        { "name": "Évora station", "kind": "station", "at": [38.5622, -7.9079], "minutes": 10, "ride": "to-evora", "by": "nell", "note": "The tiles here are good too. We are all tile people now.", "beside": [{ "kind": "river", "name": "Tagus", "at": [38.7000, -9.1770] }, { "kind": "woods", "name": "Cork oaks", "at": [38.6400, -8.3000] }] },
+        { "name": "Bags at the patio", "kind": "stay", "at": [38.5721, -7.9101], "minutes": 25, "by": "nell" },
+        { "name": "Roman Temple of Évora", "at": [38.5726, -7.9073], "minutes": 35, "by": "walt", "yes": ["walt", "nell", "dara", "priya"], "note": "14 columns, 1,900 years, no maintenance schedule. Walt is shaken.", "photo": { "file": "pt-evora", "alt": "Tall fluted granite columns of the Roman Temple of Évora against a cloudless blue sky", "caption": "Roman Temple, Évora", "credit": "Benoît Prieur, CC0, via Wikimedia Commons", "width": 1600, "height": 1104 } },
+        { "name": "Mercearia do Sol (fictional)", "kind": "food", "at": [38.5713, -7.9089], "minutes": 90, "meal": "lunch", "by": "priya", "note": "Black pork. A long silence at the table." },
+        { "name": "Shade", "kind": "stay", "at": [38.5721, -7.9101], "minutes": 90, "by": "walt", "note": "97 °F. The whole town knows better than to be outside." },
+        { "name": "Chapel of Bones", "at": [38.5686, -7.9088], "minutes": 45, "closes": "6:30 PM", "by": "dara", "yes": ["dara", "nell"], "no": ["priya", "walt"], "note": "2 to 2. The tie went to whoever was already standing up." },
+        { "name": "Praça do Giraldo", "at": [38.5710, -7.9095], "minutes": 45, "by": "nell" },
+        { "name": "O Sobreiro Torto (fictional)", "kind": "food", "at": [38.5703, -7.9075], "minutes": 100, "meal": "dinner", "by": "priya" }
+      ]
+    },
+    {
+      "date": "2026-05-17",
+      "title": "Stones older than everything",
+      "note": "No trains out here, so we paid a driver named by the whole group chat as \"a legend.\"",
+      "starts": "8:30 AM",
+      "stops": [
+        { "name": "Breakfast on the patio", "kind": "stay", "at": [38.5721, -7.9101], "minutes": 40, "by": "nell" },
+        { "name": "Almendres Cromlech", "at": [38.5575, -8.0611], "minutes": 75, "how": "car", "by": "dara", "yes": ["dara", "nell", "walt", "priya"], "star": ["dara"], "note": "95 stones, 7,000 years, 0 ticket booths. We were alone with them for an hour.", "photo": { "file": "pt-almendres", "alt": "Rounded standing stones of the Almendres Cromlech on sandy ground in front of cork oaks", "caption": "Almendres Cromlech", "credit": "Ingo Mehling, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "woods", "name": "Cork oaks", "at": [38.5640, -8.0300] }] },
+        { "name": "Adega do Barro (fictional)", "kind": "food", "at": [38.4247, -7.5330], "minutes": 90, "meal": "lunch", "how": "car", "by": "priya", "beside": [{ "kind": "town", "name": "Évora", "at": [38.5710, -7.9095] }] },
+        { "name": "Monsaraz", "at": [38.4434, -7.3808], "minutes": 150, "how": "car", "by": "nell", "yes": ["nell", "dara", "priya"], "note": "1 street, 1 castle, and Spain just sitting there across the water.", "photo": { "file": "pt-monsaraz", "alt": "The square castle tower and walls of Monsaraz, with white houses and the Alentejo plain behind them", "caption": "Monsaraz", "credit": "Vitor Oliveira from Torres Vedras, PORTUGAL, CC BY-SA 2.0, via Wikimedia Commons", "width": 1600, "height": 992 }, "beside": [{ "kind": "water", "name": "Alqueva Lake", "at": [38.4300, -7.3500] }] },
+        { "name": "Last dinner, Pátio das Andorinhas", "kind": "stay", "at": [38.5721, -7.9101], "minutes": 120, "meal": "dinner", "how": "car", "by": "priya", "note": "Walt gave a toast to the knee." }
+      ]
+    }
+  ],
+  "ideas": [
+    { "name": "Clérigos Tower", "at": [41.1458, -8.6139], "minutes": 60, "by": "dara", "yes": ["dara", "priya"], "no": ["walt", "nell"], "dropped": { "from": "2026-05-09", "by": "nell", "why": "225 steps and 1 bad knee. We looked at it from below, with ice cream." } },
+    { "name": "Joanina Library", "at": [40.2071, -8.4271], "minutes": 60, "by": "nell", "yes": ["nell", "priya"], "no": ["dara", "walt"], "dropped": { "from": "2026-05-12", "by": "nell", "why": "Timed tickets were gone for the afternoon. Book this one from home." } },
+    { "name": "Conímbriga ruins", "at": [40.0989, -8.4930], "minutes": 120, "by": "walt", "yes": ["walt"], "no": ["dara"], "dropped": { "from": "2026-05-12", "by": "walt", "why": "I pulled it myself. 2 trains is enough for 1 day." } },
+    { "name": "Quinta da Regaleira", "at": [38.7963, -9.3960], "minutes": 120, "by": "dara", "yes": ["dara", "nell"], "no": ["walt", "priya"], "dropped": { "from": "2026-05-15", "by": "nell", "why": "2 to 2. With it, dinner was at 11 PM. Dara wants it on record that the well was RIGHT THERE." } },
+    { "name": "Moorish Castle", "at": [38.7925, -9.3893], "minutes": 75, "by": "walt", "yes": ["walt", "dara"], "no": ["priya"], "dropped": { "from": "2026-05-15", "by": "walt", "why": "It is all stairs. It is a wall made of stairs." } },
+    { "name": "Beja by train", "kind": "station", "at": [38.0236, -7.8580], "minutes": 180, "by": "nell", "yes": ["nell"], "no": ["dara", "priya"], "dropped": { "why": "Lost 1 to 2. I will go alone and I will enjoy it." } }
+  ],
+  "expenses": [
+    { "title": "Porto house, 2 nights", "amount": "388.00", "currency": "EUR", "date": "2026-05-09", "paidBy": "nell" },
+    { "title": "Train tickets, all 6", "amount": "271.60", "currency": "EUR", "date": "2026-05-09", "paidBy": "nell" },
+    { "title": "Octopus", "amount": "112.50", "currency": "EUR", "date": "2026-05-09", "paidBy": "priya" },
+    { "title": "Cellar visit", "amount": "60.00", "currency": "EUR", "date": "2026-05-10", "paidBy": "dara", "for": ["dara", "priya", "walt"] },
+    { "title": "Driver, Sunday", "amount": "180.00", "currency": "EUR", "date": "2026-05-17", "paidBy": "walt" },
+    { "title": "Travel insurance", "amount": "146.37", "currency": "USD", "date": "2026-04-20", "paidBy": "dara" }
+  ],
+  "packing": [
+    { "item": "Knee brace, and the spare knee brace", "who": "walt", "done": true },
+    { "item": "Plug adapters (4)", "who": "nell", "done": true },
+    { "item": "Sunscreen", "who": "dara", "done": true },
+    { "item": "Card game", "who": "priya", "done": true }
+  ]
+}

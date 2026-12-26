@@ -1,0 +1,106 @@
+{
+  "detour": 1,
+  "about": "Sample trip. The people, places to stay, and restaurants are made up. Streets, stations, and sights are real.",
+  "name": "4 friends, 1 long weekend, 11 meals",
+  "summary": "Mexico City with 4 people who agree on nothing except food. So we planned the food and let everything else happen on the way there.",
+  "timeZone": "America/Mexico_City",
+  "currency": "USD",
+  "rates": { "MXN": "0.0543", "CAD": "0.713" },
+  "getAroundBy": "car",
+  "travelers": [
+    { "id": "ines", "name": "Inés", "role": "planner", "about": "Has a spreadsheet of tacos. Will not share the link." },
+    { "id": "marcus", "name": "Marcus", "about": "Museums, slowly, reading everything." },
+    { "id": "teo", "name": "Teo", "about": "Votes no first, enjoys it later." },
+    { "id": "jo", "name": "Jo", "about": "Awake at 6. Alone at 6." }
+  ],
+  "rides": [
+    { "id": "home", "name": "Night flight to New York", "mode": "flight", "from": "Mexico City (MEX)", "departs": ["2025-10-20", "7:10 PM"], "to": "New York (JFK)", "toZone": "America/New_York", "arrives": ["2025-10-21", "1:55 AM"], "booking": "DEMO-MX-8841", "note": "Marcus has the window. It was decided by coin." }
+  ],
+  "stays": [
+    { "name": "Casa Bugambilia Azul (fictional)", "address": "Calle Bugambilia 40, Roma Norte", "at": [19.4175, -99.1620], "checkIn": ["2025-10-17", "3:00 PM"], "checkOut": ["2025-10-20", "11:00 AM"], "booking": "DEMO-BA-616", "note": "Gate code is Jo's birthday.", "privateNote": true }
+  ],
+  "days": [
+    {
+      "date": "2025-10-17",
+      "title": "Downtown, on foot, hungry",
+      "note": "Everyone landed by 9. The group chat was already arguing about lunch.",
+      "starts": "10:00 AM",
+      "ends": "11:00 PM",
+      "stops": [
+        { "name": "Bags at the house", "kind": "stay", "at": [19.4175, -99.1620], "minutes": 20, "by": "ines" },
+        { "name": "Palacio de Bellas Artes", "at": [19.4352, -99.1413], "minutes": 60, "by": "marcus", "yes": ["marcus", "ines", "jo"], "no": ["teo"], "closes": "6:00 PM", "note": "Teo, on the steps: \"It's a wedding cake.\" Teo, inside: silence.", "photo": { "file": "mx-bellas", "alt": "The orange and yellow tiled dome of the Palacio de Bellas Artes, topped by a bronze eagle", "caption": "Palacio de Bellas Artes", "credit": "Mike Peel (www.mikepeel.net), CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1167 } },
+        { "name": "Fonda La Última Tortilla (fictional)", "kind": "food", "at": [19.4349, -99.1376], "minutes": 75, "meal": "lunch", "by": "ines", "yes": ["ines", "marcus", "teo", "jo"], "note": "4 to 0. Write down the date." },
+        { "name": "Metropolitan Cathedral", "at": [19.4344, -99.1331], "minutes": 40, "by": "ines", "yes": ["ines", "marcus"], "no": ["teo"], "note": "It leans. You feel it in your ankles before you see it.", "photo": { "file": "mx-catedral", "alt": "The gray stone front and twin bell towers of the Metropolitan Cathedral, seen from above the Zócalo", "caption": "Metropolitan Cathedral", "credit": "ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 900 } },
+        { "name": "Templo Mayor", "at": [19.4348, -99.1319], "minutes": 90, "closes": "5:00 PM", "by": "marcus", "yes": ["marcus", "jo", "ines"], "star": ["marcus"], "note": "Marcus read every sign. We know because we waited at the end.", "photo": { "file": "mx-templo", "alt": "A stairway and a rough lava stone wall of the Templo Mayor ruins, with an old white building behind them", "caption": "Templo Mayor", "credit": "Octavio Alonso Maya …, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 1200 } },
+        { "name": "Churros, standing up (fictional)", "kind": "food", "at": [19.4316, -99.1400], "minutes": 30, "by": "jo" },
+        { "name": "Monumento a la Revolución", "at": [19.4362, -99.1546], "minutes": 45, "how": "walk", "by": "jo", "yes": ["jo", "teo"], "no": ["marcus"], "note": "A parliament that ran out of money, so they made it a monument. Relatable.", "photo": { "file": "mx-revolucion", "alt": "The huge stone arch and copper dome of the Monumento a la Revolución above its plaza", "caption": "Monumento a la Revolución", "credit": "Carlos Valenzuela, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1708, "focus": "50% 22%" } },
+        { "name": "Taquería El Codo (fictional)", "kind": "food", "at": [19.4160, -99.1650], "minutes": 90, "meal": "dinner", "by": "teo", "yes": ["teo", "ines", "marcus", "jo"], "note": "Teo picked it. Teo will be mentioning this for years." }
+      ]
+    },
+    {
+      "date": "2025-10-18",
+      "title": "South: a blue house and a library",
+      "starts": "8:45 AM",
+      "ends": "11:00 PM",
+      "stops": [
+        { "name": "Pan dulce, Roma Norte (fictional)", "kind": "food", "at": [19.4168, -99.1601], "minutes": 40, "meal": "breakfast", "by": "jo", "note": "Jo had already been twice." },
+        { "name": "Museo Frida Kahlo, the Casa Azul", "at": [19.3551, -99.1625], "minutes": 80, "fixed": "10:30 AM", "by": "ines", "yes": ["ines", "jo"], "no": ["teo"], "star": ["ines"], "note": "Timed tickets, bought 5 weeks ahead. Inés set 3 alarms.", "photo": { "file": "mx-azul", "alt": "Deep blue walls, a painted sign, and potted plants in the courtyard of the Casa Azul in Coyoacán", "caption": "Casa Azul, Coyoacán", "credit": "katiebordner, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1063 }, "beside": [{ "kind": "woods", "name": "Viveros", "at": [19.3535, -99.1720] }] },
+        { "name": "Jardín Centenario", "kind": "outdoors", "at": [19.3496, -99.1632], "minutes": 45, "by": "teo", "yes": ["teo", "jo", "ines"], "note": "A coyote fountain, a balloon man, a dog in a sweater.", "photo": { "file": "mx-coyoacan", "alt": "2 bronze coyotes in the round fountain of the Jardín Centenario in Coyoacán, under leafy trees", "caption": "Coyoacán", "credit": "Nan Palmero from San Antonio, TX, USA, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1068 } },
+        { "name": "Mercadito Doña Chayo (fictional)", "kind": "food", "at": [19.3520, -99.1617], "minutes": 75, "meal": "lunch", "by": "ines", "yes": ["ines", "marcus", "teo", "jo"], "note": "Tostadas. Order the one the person next to you has." },
+        { "name": "UNAM Central Library", "at": [19.3333, -99.1870], "minutes": 60, "by": "marcus", "yes": ["marcus", "ines"], "no": ["teo", "jo"], "note": "2 to 2. Marcus offered to pay for the car. Vote passed.", "photo": { "file": "mx-unam", "alt": "The UNAM Central Library, a windowless tower covered in stone mosaic, in evening light", "caption": "Central Library, UNAM", "credit": "Secretaría de Cultura CDMX, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "hills", "name": "Pedregal lava field", "at": [19.3180, -99.1900] }] },
+        { "name": "Siesta, disputed", "kind": "stay", "at": [19.4175, -99.1620], "minutes": 90, "by": "teo" },
+        { "name": "Comedor Luz de Obra (fictional)", "kind": "food", "at": [19.4192, -99.1665], "minutes": 120, "meal": "dinner", "by": "ines", "yes": ["ines", "marcus", "teo", "jo"], "fixed": "8:30 PM" }
+      ]
+    },
+    {
+      "date": "2025-10-19",
+      "title": "Sunday, when the avenue is for bikes",
+      "note": "They close Reforma to cars on Sunday mornings. Best road in the city, once a week.",
+      "starts": "9:00 AM",
+      "ends": "11:00 PM",
+      "stops": [
+        { "name": "Chilaquiles, Colonia Juárez (fictional)", "kind": "food", "at": [19.4262, -99.1627], "minutes": 60, "meal": "breakfast", "by": "ines", "yes": ["ines", "marcus", "teo", "jo"] },
+        { "name": "Ángel de la Independencia", "at": [19.4270, -99.1677], "minutes": 25, "by": "jo", "yes": ["jo", "ines"], "note": "Best seen from a rental bike, in the exact middle of the road.", "photo": { "file": "mx-angel", "alt": "The gold winged figure on top of the Ángel de la Independencia column, holding up a wreath", "caption": "Ángel de la Independencia", "credit": "iivangm, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1067 } },
+        { "name": "Chapultepec Castle", "at": [19.4204, -99.1819], "minutes": 100, "how": "bike", "closes": "5:00 PM", "by": "jo", "yes": ["jo", "marcus", "ines"], "no": ["teo"], "star": ["jo"], "note": "A castle on a hill in a park. Jo ran up it. Voluntarily.", "photo": { "file": "mx-castillo", "alt": "Chapultepec Castle on its wooded hill, seen from the air, with Mexico City behind it", "caption": "Chapultepec Castle", "credit": "Own work, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 900 }, "beside": [{ "kind": "woods", "name": "Bosque de Chapultepec", "at": [19.4170, -99.1880] }] },
+        { "name": "Torta stand by the lake (fictional)", "kind": "food", "at": [19.4231, -99.1850], "minutes": 45, "meal": "lunch", "by": "teo", "beside": [{ "kind": "water", "name": "Chapultepec Lake", "at": [19.4226, -99.1858] }] },
+        { "name": "National Museum of Anthropology", "at": [19.4260, -99.1863], "minutes": 150, "closes": "6:00 PM", "by": "marcus", "yes": ["marcus", "ines", "jo"], "no": ["teo"], "note": "Teo voted no and then would not leave the Mexica room." },
+        { "name": "Mezcal, small glasses (fictional)", "kind": "food", "at": [19.4183, -99.1706], "minutes": 60, "by": "teo" },
+        { "name": "Pozolería Tres Generaciones (fictional)", "kind": "food", "at": [19.4120, -99.1690], "minutes": 105, "meal": "dinner", "by": "ines", "yes": ["ines", "marcus", "teo", "jo"], "note": "Green, white, or red. We are still not speaking about it." }
+      ]
+    },
+    {
+      "date": "2025-10-20",
+      "title": "Flowers, books, airport",
+      "note": "Museums close on Mondays. Markets do not.",
+      "starts": "8:30 AM",
+      "ends": "11:00 PM",
+      "stops": [
+        { "name": "Mercado de Jamaica", "kind": "shop", "at": [19.4085, -99.1222], "minutes": 75, "by": "jo", "yes": ["jo", "ines", "teo"], "note": "A whole market of marigolds, 2 weeks before Day of the Dead. The car smelled of it all day." },
+        { "name": "Biblioteca Vasconcelos", "at": [19.4470, -99.1511], "minutes": 75, "by": "marcus", "yes": ["marcus", "jo", "ines"], "note": "The shelves hang in the air. There is also a whale.", "photo": { "file": "mx-vasconcelos", "alt": "Steel bookshelves hanging in tiers over the long central hall of the Biblioteca Vasconcelos", "caption": "Biblioteca Vasconcelos", "credit": "Diego Delso, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1087 } },
+        { "name": "Barbacoa Los Compadres (fictional)", "kind": "food", "at": [19.4398, -99.1502], "minutes": 90, "meal": "lunch", "by": "teo", "yes": ["ines", "marcus", "teo", "jo"], "star": ["teo"], "note": "Teo used his 1 star on lunch. He has no regrets." },
+        { "name": "Last bags", "kind": "stay", "at": [19.4175, -99.1620], "minutes": 45, "by": "ines" },
+        { "name": "Mexico City airport, Terminal 1", "kind": "station", "at": [19.4361, -99.0831], "minutes": 90, "by": "ines" },
+        { "name": "New York JFK", "kind": "station", "at": [40.6446, -73.7822], "timeZone": "America/New_York", "minutes": 20, "ride": "home", "by": "ines", "note": "1:55 in the morning, and Jo was still awake." }
+      ]
+    }
+  ],
+  "ideas": [
+    { "name": "Trajineras at Xochimilco", "kind": "outdoors", "at": [19.2646, -99.0997], "minutes": 180, "by": "jo", "yes": ["jo", "ines"], "no": ["marcus", "teo"], "note": "Painted boats, floating mariachi, floating corn.", "photo": { "file": "mx-xochimilco", "alt": "A flat boat painted yellow, red, and blue carrying passengers along a canal in Xochimilco", "caption": "Xochimilco", "credit": "Secretaría de Cultura CDMX, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "dropped": { "from": "2025-10-19", "by": "ines", "why": "2 to 2, and it is an hour each way. Jo is planning the next trip around it." } },
+    { "name": "Torre Latinoamericana lookout", "at": [19.4339, -99.1406], "minutes": 60, "by": "teo", "yes": ["teo"], "no": ["marcus", "jo"], "dropped": { "from": "2025-10-17", "by": "teo", "why": "It was that or churros." } },
+    { "name": "Teotihuacan", "at": [19.6925, -98.8438], "minutes": 240, "by": "marcus", "yes": ["marcus", "jo"], "no": ["teo", "ines"], "dropped": { "from": "2025-10-18", "by": "marcus", "why": "A full day for pyramids, or the Casa Azul tickets we already had. I folded. So did the day." } },
+    { "name": "Lucha libre, Arena México", "at": [19.4246, -99.1520], "minutes": 150, "by": "teo", "yes": ["teo", "jo"], "no": ["marcus"], "dropped": { "why": "No Saturday show. Teo bought the mask anyway." } }
+  ],
+  "expenses": [
+    { "title": "House, 3 nights", "amount": "9240.00", "currency": "MXN", "date": "2025-10-17", "paidBy": "ines" },
+    { "title": "Casa Azul tickets", "amount": "1280.00", "currency": "MXN", "date": "2025-10-18", "paidBy": "ines" },
+    { "title": "Car to the airport", "amount": "412.50", "currency": "MXN", "date": "2025-10-20", "paidBy": "jo" },
+    { "title": "Tacos, the big night", "amount": "1735.00", "currency": "MXN", "date": "2025-10-17", "paidBy": "teo" },
+    { "title": "eSIMs", "amount": "46.00", "currency": "CAD", "date": "2025-10-15", "paidBy": "marcus" },
+    { "title": "Seats together", "amount": "87.95", "currency": "USD", "date": "2025-10-12", "paidBy": "jo" }
+  ],
+  "packing": [
+    { "item": "Antacids", "who": "teo", "done": true },
+    { "item": "Good shoes, not cute shoes", "done": true },
+    { "item": "Small bills for markets", "who": "ines", "done": true }
+  ]
+}

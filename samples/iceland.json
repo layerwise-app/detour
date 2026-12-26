@@ -1,0 +1,134 @@
+{
+  "detour": 1,
+  "about": "Sample trip. The people, places to stay, and restaurants are made up. Roads, waterfalls, and beaches are real.",
+  "name": "Iceland with a 5-year-old, 6 days",
+  "summary": "The south coast by car, planned around naps, snacks, and puffins. Every waterfall was rated by Pip.",
+  "timeZone": "Atlantic/Reykjavik",
+  "currency": "USD",
+  "rates": { "ISK": "0.0072", "EUR": "1.09" },
+  "getAroundBy": "car",
+  "pace": 0.7,
+  "travelers": [
+    { "id": "hanna", "name": "Hanna", "role": "planner", "about": "Knows where every bathroom on Route 1 is." },
+    { "id": "omar", "name": "Omar", "about": "Drives. Pulls over for horses." },
+    { "id": "lou", "name": "Grandma Lou", "about": "Has better rain gear than all of us." },
+    { "id": "pip", "name": "Pip", "about": "5 and 3 quarters. Rates waterfalls." }
+  ],
+  "rides": [
+    { "id": "home", "name": "Flight home to Boston", "mode": "flight", "from": "Keflavík (KEF)", "departs": ["2026-06-18", "5:00 PM"], "to": "Boston (BOS)", "toZone": "America/New_York", "arrives": ["2026-06-18", "6:45 PM"], "booking": "DEMO-KB-2207", "note": "5 hours and 45 minutes, and it lands less than 2 hours after it leaves. Pip has questions." }
+  ],
+  "stays": [
+    { "name": "Gula Húsið Apartment (fictional)", "address": "Ímyndargata 9, Reykjavík", "at": [64.1462, -21.9334], "checkIn": ["2026-06-13", "2:00 PM"], "checkOut": ["2026-06-14", "10:00 AM"], "booking": "DEMO-GH-31" },
+    { "name": "Hestabær Farm Cottage (fictional)", "address": "Hestabær, near Hella", "at": [63.8410, -20.3870], "checkIn": ["2026-06-14", "4:00 PM"], "checkOut": ["2026-06-15", "10:00 AM"], "booking": "DEMO-HB-508", "note": "Horses at the fence. Bring the carrots.", "privateNote": false },
+    { "name": "Svartur Sandur Guesthouse (fictional)", "address": "Ímyndarbraut 2, Vík", "at": [63.4190, -19.0110], "checkIn": ["2026-06-15", "4:00 PM"], "checkOut": ["2026-06-16", "10:00 AM"], "booking": "DEMO-SS-19" },
+    { "name": "Jökulsýn Cabins (fictional)", "address": "Jökulsýn, Hof", "at": [63.9070, -16.7080], "checkIn": ["2026-06-16", "4:00 PM"], "checkOut": ["2026-06-17", "10:00 AM"], "booking": "DEMO-JC-774" },
+    { "name": "Lækjarbakki Farmhouse (fictional)", "address": "Lækjarbakki, near Selfoss", "at": [63.9310, -20.9510], "checkIn": ["2026-06-17", "6:00 PM"], "checkOut": ["2026-06-18", "11:00 AM"], "booking": "DEMO-LB-62" }
+  ],
+  "days": [
+    {
+      "date": "2026-06-13",
+      "title": "Reykjavík, slowly",
+      "note": "Landed at 6:30 AM. The plan was a playground and a nap, and the plan held.",
+      "starts": "9:30 AM",
+      "ends": "8:00 PM",
+      "stops": [
+        { "name": "Keflavík Airport", "kind": "station", "at": [63.9967, -22.6233], "minutes": 45, "fixed": "9:30 AM", "by": "hanna", "note": "Car seat first. Then coffee. Then the car." },
+        { "name": "Hallgrímskirkja", "at": [64.1417, -21.9266], "minutes": 50, "by": "lou", "yes": ["lou", "hanna", "omar"], "note": "Pip: \"It's a rocket.\" We took the elevator up the rocket.", "photo": { "file": "is-hallgrims", "alt": "The stepped concrete tower of Hallgrímskirkja rising like basalt columns into a blue sky with thin clouds", "caption": "Hallgrímskirkja", "credit": "Ferdinand Stöhr fellowferdi, CC0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "water", "name": "Faxaflói Bay", "at": [64.1000, -22.2000] }, { "kind": "hills", "name": "Lava fields", "at": [63.9900, -22.2500] }] },
+        { "name": "Súpustofan (fictional)", "kind": "food", "at": [64.1445, -21.9275], "minutes": 60, "meal": "lunch", "by": "omar", "note": "Free soup refills. This is how you travel with a child." },
+        { "name": "Nap, everyone", "kind": "stay", "at": [64.1462, -21.9334], "minutes": 120, "by": "hanna" },
+        { "name": "Tjörnin, the duck pond", "kind": "outdoors", "at": [64.1448, -21.9420], "minutes": 60, "by": "pip", "yes": ["pip", "lou"], "note": "Ducks: 41. Geese: too many.", "beside": [{ "kind": "water", "name": "Tjörnin", "at": [64.1430, -21.9430] }] },
+        { "name": "Pylsuvagninn hans Óla (fictional)", "kind": "food", "at": [64.1482, -21.9390], "minutes": 45, "meal": "dinner", "by": "pip", "note": "Hot dogs for dinner. Nobody told the pediatrician." }
+      ]
+    },
+    {
+      "date": "2026-06-14",
+      "title": "2 plates, 1 geyser, a very big waterfall",
+      "starts": "8:30 AM",
+      "ends": "8:00 PM",
+      "stops": [
+        { "name": "Pack the car", "kind": "stay", "at": [64.1462, -21.9334], "minutes": 40, "by": "omar" },
+        { "name": "Öxarárfoss, Þingvellir", "kind": "outdoors", "at": [64.2658, -21.1178], "minutes": 80, "by": "hanna", "yes": ["hanna", "omar", "lou"], "note": "Walk between 2 continents. Pip hopped back and forth for 10 minutes.", "photo": { "file": "is-thingvellir", "alt": "Öxarárfoss falling over a dark basalt wall into a rocky stream at Þingvellir", "caption": "Öxarárfoss, Þingvellir", "credit": "Hansueli Krapf, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 1063 }, "beside": [{ "kind": "water", "name": "Þingvallavatn", "at": [64.1900, -21.1500] }] },
+        { "name": "Lunch from the trunk", "kind": "food", "at": [64.2560, -20.9900], "minutes": 45, "meal": "lunch", "by": "hanna" },
+        { "name": "Strokkur", "at": [64.3127, -20.3009], "minutes": 60, "by": "pip", "yes": ["pip", "omar", "hanna"], "note": "Every 8 minutes or so. We stayed for 6. Pip counted down for all of them.", "photo": { "file": "is-strokkur", "alt": "Strokkur geyser throwing a tall white column of water into a blue sky, with people watching from the side", "caption": "Strokkur", "credit": "Diego Delso, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 2400 }, "beside": [{ "kind": "hills", "name": "Laugarfjall", "at": [64.3170, -20.3100] }] },
+        { "name": "Gullfoss", "kind": "outdoors", "at": [64.3271, -20.1199], "minutes": 60, "by": "lou", "yes": ["lou", "hanna", "omar", "pip"], "star": ["lou"], "note": "Pip's rating: 9. \"Too wet.\" Lou's rating: \"Finally.\"", "photo": { "file": "is-gullfoss", "alt": "The wide steps of Gullfoss pouring into a canyon, with a rainbow in the spray", "caption": "Gullfoss", "credit": "Diego Delso, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 988 }, "beside": [{ "kind": "ice", "name": "Langjökull", "at": [64.6500, -20.1500] }] },
+        { "name": "Farm cottage, soup", "kind": "stay", "at": [63.8410, -20.3870], "minutes": 60, "by": "hanna", "note": "Horses at the fence at bedtime. Bedtime moved.", "beside": [{ "kind": "river", "name": "Hvítá", "at": [64.0900, -20.4500] }, { "kind": "hills", "name": "Hekla", "at": [63.9900, -19.6700] }] }
+      ]
+    },
+    {
+      "date": "2026-06-15",
+      "title": "Waterfalls and the puffin promise",
+      "note": "Pip's star was \"1 puffin.\" Hanna did not sleep the night before.",
+      "starts": "8:45 AM",
+      "ends": "8:00 PM",
+      "stops": [
+        { "name": "Pancakes and horses", "kind": "stay", "at": [63.8410, -20.3870], "minutes": 45, "by": "lou" },
+        { "name": "Seljalandsfoss", "kind": "outdoors", "at": [63.6156, -19.9886], "minutes": 60, "by": "omar", "yes": ["omar", "hanna", "pip"], "note": "You can walk behind it. You will be soaked. Pip's rating: 10.", "photo": { "file": "is-seljalands", "alt": "Seljalandsfoss dropping in a white ribbon from a green cliff into a shallow pool, under a blue sky", "caption": "Seljalandsfoss", "credit": "Holger Uwe Schmitt, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1138 }, "beside": [{ "kind": "ice", "name": "Eyjafjallajökull", "at": [63.6300, -19.6300] }] },
+        { "name": "Skógafoss", "kind": "outdoors", "at": [63.5321, -19.5114], "minutes": 50, "by": "hanna", "yes": ["hanna", "omar", "lou", "pip"], "note": "Lou did all 527 steps. We watched her wave from the top.", "photo": { "file": "is-skoga", "alt": "The broad straight curtain of Skógafoss with a rainbow at its foot and green cliffs on both sides", "caption": "Skógafoss", "credit": "fry_theonly, CC BY-SA 2.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [63.5000, -19.8000] }] },
+        { "name": "Kaffihús við Veginn (fictional)", "kind": "food", "at": [63.5270, -19.4900], "minutes": 60, "meal": "lunch", "by": "omar" },
+        { "name": "Dyrhólaey, for puffins", "kind": "outdoors", "at": [63.4045, -19.1290], "minutes": 90, "by": "pip", "yes": ["pip", "hanna", "omar", "lou"], "star": ["pip"], "note": "11 puffins. ELEVEN. Pip whispered for an hour and a half, which is a record.", "photo": { "file": "is-puffin", "alt": "A rough rock stack on black sand below Dyrhólaey, with waves on 1 side and a lagoon on the other", "caption": "Dyrhólaey", "credit": "Holger Uwe Schmitt, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "ice", "name": "Mýrdalsjökull", "at": [63.6500, -19.1000] }, { "kind": "water", "name": "Atlantic Ocean", "at": [63.4000, -19.3000] }] },
+        { "name": "Vík church", "at": [63.4205, -19.0029], "minutes": 30, "by": "lou", "yes": ["lou", "hanna"], "note": "Lupins up to Pip's chin.", "photo": { "file": "is-vik", "alt": "A field of purple lupines in front of green mountains and the small red-roofed church of Vík", "caption": "Vík í Mýrdal", "credit": "Holger Uwe Schmitt, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1242 }, "beside": [{ "kind": "hills", "name": "Reynisfjall", "at": [63.4150, -19.0400] }] },
+        { "name": "Svarta Skeiðin (fictional)", "kind": "food", "at": [63.4186, -19.0050], "minutes": 60, "meal": "dinner", "by": "omar" }
+      ]
+    },
+    {
+      "date": "2026-06-16",
+      "title": "Black sand, green canyon",
+      "starts": "8:45 AM",
+      "ends": "8:00 PM",
+      "stops": [
+        { "name": "Breakfast in Vík", "kind": "stay", "at": [63.4190, -19.0110], "minutes": 45, "by": "hanna" },
+        { "name": "Reynisfjara", "kind": "outdoors", "at": [63.4044, -19.0447], "minutes": 40, "by": "omar", "yes": ["omar", "hanna"], "no": ["lou"], "note": "Hold hands the whole time. The waves do not play. Lou voted no and then found the best rock.", "photo": { "file": "is-reynisfjara", "alt": "A wave breaking white between the tall black sea stacks off Reynisfjara", "caption": "Reynisfjara", "credit": "Bernd Thaller from Graz, Austria, CC BY 2.0, via Wikimedia Commons", "width": 1600, "height": 1039 }, "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [63.3950, -19.0300] }] },
+        { "name": "Laufskálavarða rest stop", "kind": "outdoors", "at": [63.5955, -18.4638], "minutes": 25, "by": "hanna", "note": "Bathroom. Also hundreds of small stone towers. Mostly bathroom.", "beside": [{ "kind": "ice", "name": "Mýrdalsjökull", "at": [63.6500, -19.1000] }] },
+        { "name": "Kaffi Klukka (fictional)", "kind": "food", "at": [63.7895, -18.0530], "minutes": 60, "meal": "lunch", "by": "omar" },
+        { "name": "Fjaðrárgljúfur", "kind": "outdoors", "at": [63.7712, -18.1720], "minutes": 75, "by": "hanna", "yes": ["hanna", "omar", "lou"], "no": ["pip"], "note": "Pip voted no because it is \"a waterfall lying down.\" Fair.", "photo": { "file": "is-fjadrar", "alt": "The green cliffs of Fjaðrárgljúfur canyon with a shallow river winding out toward the plain", "caption": "Fjaðrárgljúfur", "credit": "Jerzy Strzelecki, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "river", "name": "Fjaðrá", "at": [63.7750, -18.1690] }] },
+        { "name": "Cabins at Hof, pasta", "kind": "stay", "at": [63.9070, -16.7080], "minutes": 90, "meal": "dinner", "by": "hanna", "beside": [{ "kind": "river", "name": "Skeiðará sands", "at": [63.9700, -17.2000] }, { "kind": "ice", "name": "Vatnajökull", "at": [64.3000, -17.0000] }] }
+      ]
+    },
+    {
+      "date": "2026-06-17",
+      "title": "Ice, and the long way back",
+      "note": "Independence Day. Every town had flags and a bouncy castle. We stopped for 2 of the castles.",
+      "starts": "8:00 AM",
+      "ends": "9:00 PM",
+      "stops": [
+        { "name": "Porridge", "kind": "stay", "at": [63.9070, -16.7080], "minutes": 40, "by": "lou" },
+        { "name": "Jökulsárlón", "kind": "outdoors", "at": [64.0484, -16.1794], "minutes": 75, "by": "hanna", "yes": ["hanna", "omar", "lou", "pip"], "star": ["hanna"], "note": "Ice the color of toothpaste. 2 seals. Nobody said anything for a while.", "photo": { "file": "is-jokulsarlon", "alt": "White and blue icebergs floating on the green water of Jökulsárlón below snowy mountains", "caption": "Jökulsárlón", "credit": "Hansueli Krapf, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "beside": [{ "kind": "ice", "name": "Vatnajökull", "at": [64.1500, -16.6000] }, { "kind": "water", "name": "Atlantic Ocean", "at": [63.9300, -16.3000] }] },
+        { "name": "Diamond Beach", "kind": "outdoors", "at": [64.0443, -16.1777], "minutes": 45, "by": "pip", "yes": ["pip", "omar", "hanna"], "note": "Pip licked one. Rating: \"cold.\"", "photo": { "file": "is-diamond", "alt": "A large clear block of glacier ice on the black sand of Diamond Beach, with waves behind it", "caption": "Diamond Beach", "credit": "Hansueli Krapf, CC BY-SA 4.0, via Wikimedia Commons", "width": 1600, "height": 934 }, "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [64.0380, -16.1700] }] },
+        { "name": "Fish soup, Freysnes (fictional)", "kind": "food", "at": [63.9930, -16.9000], "minutes": 60, "meal": "lunch", "by": "omar" },
+        { "name": "Vík, bouncy castle", "kind": "outdoors", "at": [63.4186, -19.0060], "minutes": 45, "by": "pip", "yes": ["pip"], "beside": [{ "kind": "ice", "name": "Mýrdalsjökull", "at": [63.6500, -19.1000] }] },
+        { "name": "Farmhouse near Selfoss", "kind": "stay", "at": [63.9310, -20.9510], "minutes": 60, "meal": "dinner", "by": "hanna", "note": "331 km. Omar has earned the good chair.", "beside": [{ "kind": "hills", "name": "Hekla", "at": [63.9900, -19.6700] }] }
+      ]
+    },
+    {
+      "date": "2026-06-18",
+      "title": "One last swim",
+      "starts": "9:30 AM",
+      "ends": "8:00 PM",
+      "stops": [
+        { "name": "Pack, find the other boot", "kind": "stay", "at": [63.9310, -20.9510], "minutes": 60, "by": "omar" },
+        { "name": "Sundhöll Selfoss, the public pool", "kind": "outdoors", "at": [63.9356, -20.9982], "minutes": 75, "by": "pip", "yes": ["pip", "hanna", "omar", "lou"], "note": "Better than any lagoon with a gift shop. There are slides.", "beside": [{ "kind": "river", "name": "Ölfusá", "at": [63.9395, -21.0050] }] },
+        { "name": "Sandwiches by the lava", "kind": "food", "at": [63.8740, -21.4300], "minutes": 45, "meal": "lunch", "by": "hanna", "beside": [{ "kind": "water", "name": "Atlantic Ocean", "at": [63.8300, -21.3500] }] },
+        { "name": "Keflavík, drop the car", "kind": "station", "at": [63.9967, -22.6233], "minutes": 75, "by": "omar" },
+        { "name": "Boston Logan", "kind": "station", "at": [42.3656, -71.0096], "timeZone": "America/New_York", "minutes": 30, "ride": "home", "by": "hanna", "note": "Pip asked the passport officer if he had ever seen a puffin." }
+      ]
+    }
+  ],
+  "ideas": [
+    { "name": "Svartifoss", "kind": "outdoors", "at": [64.0275, -16.9753], "minutes": 100, "by": "omar", "yes": ["omar", "hanna"], "no": ["pip", "lou"], "note": "Black columns, thin white fall. 45 minutes uphill, or 90 with Pip.", "photo": { "file": "is-svartifoss", "alt": "Svartifoss falling in front of a wall of hanging black basalt columns, with green moss below", "caption": "Svartifoss", "credit": "AwOiSoAk KaOsIoWa, CC BY-SA 3.0, via Wikimedia Commons", "width": 1600, "height": 1067 }, "dropped": { "from": "2026-06-17", "by": "hanna", "why": "2 to 2. Uphill plus a 5-year-old plus 330 km of driving. Omar went alone at 6 in the morning." } },
+    { "name": "Blue Lagoon", "at": [63.8804, -22.4495], "minutes": 150, "by": "lou", "yes": ["lou"], "no": ["hanna", "omar"], "dropped": { "from": "2026-06-18", "by": "lou", "why": "The town pool has slides. I was outvoted by slides." } },
+    { "name": "Harpa concert hall", "at": [64.1504, -21.9326], "minutes": 45, "by": "lou", "yes": ["lou", "hanna"], "no": ["pip"], "dropped": { "from": "2026-06-13", "by": "hanna", "why": "Nap won." } }
+  ],
+  "expenses": [
+    { "title": "Rental car and car seat", "amount": "189500", "currency": "ISK", "date": "2026-06-13", "paidBy": "omar", "for": ["hanna", "omar", "lou"] },
+    { "title": "Gas, all of it", "amount": "41280", "currency": "ISK", "date": "2026-06-17", "paidBy": "omar", "for": ["hanna", "omar", "lou"] },
+    { "title": "Farm cottage", "amount": "212.00", "currency": "EUR", "date": "2026-06-14", "paidBy": "lou", "for": ["hanna", "omar", "lou"] },
+    { "title": "Puffin (stuffed)", "amount": "6490", "currency": "ISK", "date": "2026-06-15", "paidBy": "lou", "for": ["lou"] },
+    { "title": "Rain pants, size 6", "amount": "38.50", "currency": "USD", "date": "2026-06-02", "paidBy": "hanna", "for": ["hanna", "omar"] }
+  ],
+  "packing": [
+    { "item": "Rain pants, everyone", "who": "hanna", "done": true },
+    { "item": "Eye masks. The sun does not set.", "who": "lou", "done": true },
+    { "item": "Emergency snacks", "who": "omar", "done": true },
+    { "item": "Notebook for ratings", "who": "pip", "done": true }
+  ]
+}

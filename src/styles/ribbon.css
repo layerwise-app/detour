@@ -1,0 +1,106 @@
+/* The day strip. Sizes in px on purpose: height is time. */
+.ribbon {
+  position: relative;
+  flex: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ribbon-art { position: absolute; inset: 0; overflow: visible; clip-path: inset(0 -24px -24px); }
+.ribbon-hour { font: 600 12px var(--type-road); font-stretch: 68%; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.ribbon-wait { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.ribbon-lifted { opacity: 0.94; }
+.ribbon-stops { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+
+.ribbon-label {
+  position: absolute;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--ink);
+}
+button.ribbon-label { cursor: pointer; }
+button.ribbon-label:hover .ribbon-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.ribbon-label[data-selected] { background: var(--ink); color: var(--paper); padding: 4px 8px; z-index: 1; }
+.ribbon-label[data-selected] .ribbon-time { color: var(--paper); }
+.ribbon-label[data-held] { background: var(--town); padding: 4px 8px; z-index: 2; }
+.ribbon-name { font-size: 16.5px; font-weight: 700; line-height: 17px; text-wrap: balance; }
+.ribbon-time { font-size: 13.5px; line-height: 16px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.ribbon-label[data-held] .ribbon-time { color: var(--ink); font-weight: 650; }
+.ribbon-bad { font-size: 13px; line-height: 15px; font-weight: 700; color: var(--route); }
+.ribbon-label[data-selected] .ribbon-bad { color: var(--town); }
+.star-mark { display: inline-block; margin-left: 4px; vertical-align: -1px; }
+
+.ribbon-leg {
+  position: absolute;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 13px;
+  line-height: 14px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ribbon-leg-words { background: var(--paper); padding: 1px 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ribbon-thing {
+  position: absolute;
+  transform: translateY(26px);
+  font-size: 12.5px;
+  line-height: 13px;
+  font-style: italic;
+  font-weight: 560;
+  color: var(--ink);
+  pointer-events: none;
+}
+.ribbon-thing.is-river, .ribbon-thing.is-water { color: var(--water); }
+.ribbon-thing.is-water[data-side='left'] { transform: translateY(-3px); color: var(--paper); left: 14px !important; max-width: 62px; }
+.ribbon-thing.is-river[data-side='left'] { writing-mode: vertical-rl; transform: translateY(-50%); white-space: nowrap; }
+.ribbon-thing[data-side='right'] { writing-mode: vertical-rl; transform: translateY(14px); white-space: nowrap; font-size: 12px; }
+.ribbon-thing.is-water[data-side='right'] { transform: translateY(-50%); color: var(--paper); }
+.ribbon-thing.is-river[data-side='right'] { transform: translateY(-50%); right: 22px !important; background: var(--paper); }
+
+.ribbon-grip {
+  position: absolute;
+  width: 48px;
+  background: none;
+  border: 0;
+  cursor: grab;
+  touch-action: none;
+  z-index: 3;
+}
+.ribbon-grip:hover::after, .ribbon-grip:focus-visible::after {
+  content: '';
+  position: absolute;
+  left: -3px; right: -3px; top: -1px; bottom: -1px;
+  border: solid var(--ink);
+  border-width: 0 2px;
+}
+.ribbon-grip[aria-pressed='true'] { cursor: grabbing; }
+.ribbon-start, .ribbon-end {
+  position: absolute;
+  left: 0; right: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: 650;
+}
+.ribbon-start { color: var(--route); padding-left: 2px; }
+.ribbon-end { padding-left: 2px; }
+
+.flap { position: absolute; left: 0; z-index: 4; }
+.flap svg { position: absolute; inset: 0; overflow: visible; }
+.flap-words { position: relative; padding: 18px 34px 0 26px; display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 17px; }
+.flap-words strong { font-size: 25px; line-height: 25px; font-weight: 780; font-stretch: 68%; }
+
+.flap-words > span > span { display: block; line-height: 24px; }
+.flap-words button { font: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; background: none; border: 0; padding: 3px 0; cursor: pointer; color: inherit; }
+
+.mini { display: block; }
+.mini-name { font: 650 10.5px var(--type-road); font-stretch: 66%; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+
+@media (max-width: 720px) {
+  .ribbon-name { font-size: 16px; }
+}

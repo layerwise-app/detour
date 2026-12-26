@@ -1,25 +1,28 @@
-import { Link } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router';
+import { SiteFooter, SiteHeader } from '~/components/site/Frame';
 
-export function NotFound({ children }: { children?: any }) {
+export function NotFound({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="space-y-2 p-2">
-      <div className="text-gray-600 dark:text-gray-400">
-        {children || <p>The page you are looking for does not exist.</p>}
-      </div>
-      <p className="flex items-center gap-2 flex-wrap">
-        <button
-          onClick={() => window.history.back()}
-          className="bg-emerald-500 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Go back
-        </button>
-        <Link
-          to="/"
-          className="bg-cyan-600 text-white px-2 py-1 rounded-sm uppercase font-black text-sm"
-        >
-          Start Over
-        </Link>
-      </p>
-    </div>
-  )
+    <>
+      <SiteHeader />
+      <main className='lost'>
+        <LostRoad />
+        <h1>No road here</h1>
+        <p>{children || 'This page does not exist, or the link to it was turned off.'}</p>
+        <p><Link to='/' className='btn'>Back to a trip that worked</Link></p>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+export function LostRoad() {
+  return (
+    <svg viewBox='0 0 160 190' width='160' height='190' aria-hidden='true'>
+      <path d='M20 188L26 128L20 66L26 4H136L130 66L136 128L130 188Z' fill='var(--paper)' stroke='var(--ink)' strokeWidth='1.5' />
+      <path d='M26 128L20 66H130L136 128Z' fill='var(--fold-soft)' />
+      <path d='M76 188V150C76 120 98 118 96 92' fill='none' stroke='var(--route)' strokeWidth='7' />
+      <path d='M96 92C94 72 80 64 74 44' fill='none' stroke='var(--ink)' strokeWidth='1.5' strokeDasharray='2 6' />
+    </svg>
+  );
 }

@@ -2,7 +2,11 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 @import './design-system.css';
+@import './ribbon.css';
+@import './pages.css';
+@import './planner.css';
 
+/* Printed on white paper: there is no dark theme, so `dark:` never matches. */
 @custom-variant dark (&:is(.dark *));
 
 @layer base {
@@ -11,10 +15,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-  * {
-    @apply border-border outline-ring/50;
+    border-color: var(--ink);
   }
   body {
     @apply bg-background text-foreground;
@@ -32,16 +33,19 @@
   }
   html {
     @apply font-sans;
+    font-stretch: var(--type-road-width);
+    font-variant-numeric: lining-nums;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    accent-color: var(--route);
   }
-}
-
-@layer base {
-  html {
-    color-scheme: light dark;
+  ::selection {
+    background: var(--town);
+    color: var(--ink);
   }
-
-  .using-mouse * {
-    outline: none !important;
+  :focus-visible {
+    outline: 3px solid var(--water);
+    outline-offset: 2px;
   }
 }
 

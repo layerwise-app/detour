@@ -20,15 +20,25 @@ export const auth = betterAuth({
     }
   },
   database: drizzleAdapter(db, { provider: 'sqlite', schema }),
+  // Codes go out through `sendCode` in src/server/account.ts, which counts them.
+  disabledPaths: [
+    '/email-otp/send-verification-otp',
+    '/email-otp/request-password-reset',
+    '/forget-password/email-otp',
+    '/sign-in/email-otp'
+  ],
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 8,
+    revokeSessionsOnPasswordReset: true,
     password: { verify: verifyImportedPassword }
   },
   plugins: [
     emailOTP({
       otpLength: 6,
-      expiresIn: 300,
+      expiresIn: 600,
       allowedAttempts: 3,
+      disableSignUp: true,
       async sendVerificationOTP({ email, otp, type }) {
         await sendAuthEmail({
           email,

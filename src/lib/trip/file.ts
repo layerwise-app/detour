@@ -22,6 +22,7 @@ const str = z.string().max(5000);
 const placeFile = z.strictObject({
   id: ref.optional(),
   name: str,
+  short: str.optional(),
   kind: z.enum(KINDS).default('sight'),
   at,
   timeZone: zone.optional(),
@@ -55,6 +56,8 @@ const tripFile = z.strictObject({
   about: str.optional(),
   name: str,
   summary: str.optional(),
+  finePrint: str.optional(),
+  today: z.tuple([date, time]).optional(),
   timeZone: zone,
   currency: z.string(),
   rates: z.record(z.string(), z.string()).optional(),
@@ -118,7 +121,8 @@ export function buildDoc(raw: unknown, newId: () => string): TripDoc {
   const f = parsed.data;
   const doc = emptyDoc({
     id: newId(), name: f.name, summary: f.summary ?? '', currency: f.currency,
-    rates: f.rates ?? {}, mode: f.getAroundBy, pace: f.pace ?? 1
+    rates: f.rates ?? {}, mode: f.getAroundBy, pace: f.pace ?? 1,
+    finePrint: f.finePrint ?? null, moment: f.today ? { date: f.today[0], min: mins(f.today[1])! } : null
   });
   const people = new Map<string, string>();
   for (const t of f.travelers) {
@@ -163,7 +167,7 @@ export function buildDoc(raw: unknown, newId: () => string): TripDoc {
         height: p.photo.height, focus: p.photo.focus ?? '50% 50%', addedBy: maybe(p.by)
       } satisfies Photo);
     return {
-      id, name: p.name, kind: p.kind, lat: p.at[0], lng: p.at[1], tz: p.timeZone ?? f.timeZone,
+      id, name: p.name, short: p.short ?? null, kind: p.kind, lat: p.at[0], lng: p.at[1], tz: p.timeZone ?? f.timeZone,
       address: p.address ?? '', minutes: p.minutes, opens: mins(p.opens), closes: mins(p.closes),
       meal: p.meal ?? null, note: p.note ?? '', notePrivate: p.privateNote ?? false, addedBy: maybe(p.by)
     };
@@ -273,7 +277,7 @@ export function writeTripFile(doc: TripDoc): string {
     const votes = (v: number) => doc.votes.filter((x) => x.targetId === p.id && x.value === v).map((x) => who(x.travelerId)!).filter(Boolean);
     const photo = doc.photos.find((x) => x.targetId === p.id && x.key.startsWith('sample:'));
     return {
-      name: p.name, kind: p.kind, at: [p.lat, p.lng], timeZone: tz(p.tz), address: p.address, minutes: p.minutes,
+      name: p.name, short: p.short, kind: p.kind, at: [p.lat, p.lng], timeZone: tz(p.tz), address: p.address, minutes: p.minutes,
       opens: next(p.opens)?.replace(' +1', ''), closes: next(p.closes)?.replace(' +1', ''), meal: p.meal, note: p.note,
       privateNote: p.notePrivate, by: who(p.addedBy), yes: votes(1), no: votes(-1),
       star: doc.stars.filter((s) => s.targetId === p.id).map((s) => who(s.travelerId)!),
@@ -290,7 +294,8 @@ export function writeTripFile(doc: TripDoc): string {
   };
   const dateOf = new Map(doc.days.map((d) => [d.id, d.date]));
   const file = stripEmpty({
-    detour: 1, name: doc.trip.name, summary: doc.trip.summary, timeZone: home, currency: doc.trip.currency,
+    detour: 1, name: doc.trip.name, summary: doc.trip.summary, finePrint: doc.trip.finePrint,
+    today: doc.trip.moment ? [doc.trip.moment.date, clock(doc.trip.moment.min)] : undefined, timeZone: home, currency: doc.trip.currency,
     rates: Object.keys(doc.trip.rates).length ? doc.trip.rates : undefined, getAroundBy: doc.trip.mode, pace: doc.trip.pace,
     travelers: doc.travelers.map((t) => stripEmpty({ id: who(t.id), name: t.name, role: t.role, about: t.about, left: t.left })),
     rides: doc.transports.map((t) => stripEmpty({

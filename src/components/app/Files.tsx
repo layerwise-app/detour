@@ -6,6 +6,7 @@ import { readError } from '~/client/errors';
 import { vault } from '~/client/keep';
 import { useTrip } from '~/client/use-trip';
 import { calendarFile } from '~/lib/trip/calendar';
+import { isCurrency, notACurrency } from '~/lib/trip/currency';
 import { writeTripFile } from '~/lib/trip/file';
 import { deleteTrip } from '~/server/functions';
 import { Pick, Sure, TextField } from './ui';
@@ -39,9 +40,10 @@ export function Files() {
             <div className='form'>
               <TextField label='Name' value={trip.name} maxLength={80} check={(v) => (v ? null : 'The trip needs a name.')} onSave={(name) => set({ name })} />
               <TextField label='In 2 sentences' long value={trip.summary} maxLength={600} onSave={(summary) => set({ summary })} />
+              <TextField label='Small line under the trip' value={trip.finePrint ?? ''} maxLength={200} onSave={(finePrint) => set({ finePrint })} />
               <Pick label='When it is too far to walk' value={trip.mode} options={MODE_NAMES} onSave={(mode) => set({ mode })} />
               <Pick label='Walking pace' value={pace} options={PACES.some(([v]) => v === pace) ? PACES : [...PACES, [pace, `${pace} times normal`]]} onSave={(v) => set({ pace: Number(v) })} />
-              <TextField label='Home currency' value={trip.currency} maxLength={3} hint={Object.keys(trip.rates).length ? 'Changing it clears the typed rates' : undefined} check={(v) => (/^[A-Za-z]{3}$/.test(v) ? null : 'Use a 3-letter code, such as USD.')} onSave={(v) => set({ currency: v.toUpperCase(), rates: {} })} />
+              <TextField label='Home currency' value={trip.currency} maxLength={3} hint={Object.keys(trip.rates).length ? 'Changing it clears the typed rates' : undefined} check={(v) => (isCurrency(v.toUpperCase()) ? null : notACurrency(v.toUpperCase()))} onSave={(v) => set({ currency: v.toUpperCase(), rates: {} })} />
             </div>
           ) : <p>Only planners change the name, pace, and currency.</p>}
         </section>

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { isCurrency } from '~/lib/trip/currency';
+import { applyOp } from '~/lib/trip/ops';
 import { ledger, money, parseAmount, settle, split, toHome } from '~/lib/trip/money';
 import type { Expense } from '~/lib/trip/types';
 import { person, trip } from './helpers';
@@ -52,5 +54,22 @@ describe('money', () => {
     expect(parseAmount('24.5', 'JPY')).toBeNull();
     expect(toHome(1, 'EUR', { EUR: '0.5' }, 'USD')).toBe(1);
     expect(money(123450, 'USD')).toBe('$1,234.50');
+  });
+});
+
+describe('currencies', () => {
+  it('are real ones', () => {
+    for (const code of ['USD', 'EUR', 'MXN', 'ISK', 'JPY', 'KWD']) expect(isCurrency(code)).toBe(true);
+    for (const code of ['SEC', 'ABC', 'XXX', 'XAU', 'DEM', 'eur', '', 'EURO']) expect(isCurrency(code)).toBe(false);
+  });
+  it('are checked with every edit, whoever sends it', () => {
+    const who = { id: 'ana', role: 'planner' as const };
+    const item = { id: 'e1', title: 'Boat', amount: 1000, currency: 'SEC', date: '2026-05-04', paidBy: 'ana', splitWith: ['ana'] };
+    const add = (currency: string) => () => applyOp(trip(), { t: 'add', entity: 'expense', item: { ...item, currency } }, who);
+    expect(add('SEC')).toThrow('"SEC" is not a currency');
+    expect(add('EUR')).not.toThrow();
+    const set = (fields: Record<string, unknown>) => () => applyOp(trip(), { t: 'set', entity: 'trip', id: 'trip-1', fields }, who);
+    expect(set({ currency: 'SEC' })).toThrow();
+    expect(set({ rates: { SEC: '1.2' } })).toThrow();
   });
 });

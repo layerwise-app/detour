@@ -45,7 +45,7 @@ Everything you are likely to change is in [`src/config.ts`](src/config.ts): the 
 
 ## Sample trips
 
-Each file in `samples/` is 1 trip as plain JSON. `config.samples` lists them; the first is the landing page. The people, places to stay, and restaurants are made up and marked "(fictional)". Streets, stations, and sights are real.
+Each file in `samples/` is 1 trip as plain JSON. `config.samples` lists them; the first is the landing page. The people, places to stay, and restaurants are made up, and each trip says so once, in `finePrint`. Streets, stations, and sights are real.
 
 ### Replace a day
 
@@ -59,7 +59,7 @@ Each file in `samples/` is 1 trip as plain JSON. `config.samples` lists them; th
      "starts": "9:30 AM",
      "stops": [
        { "name": "Miradouro da Graça", "at": [38.7164, -9.1316], "minutes": 45, "by": "nell", "yes": ["nell", "dara"], "note": "Go before the buses." },
-       { "name": "Almoço Lento (fictional)", "kind": "food", "at": [38.7139, -9.1301], "minutes": 75, "meal": "lunch" }
+       { "name": "Almoço Lento", "kind": "food", "at": [38.7139, -9.1301], "minutes": 75, "meal": "lunch" }
      ]
    }
    ```
@@ -67,9 +67,10 @@ Each file in `samples/` is 1 trip as plain JSON. `config.samples` lists them; th
 3. Clock times are worked out for you, so don't write them down unless something is `fixed`.
 4. A traveler has 1 star in the whole trip. If you remove a starred place, put that person's star on another one.
 5. If `ideas` has plans dropped from that day (`"from": "2026-05-14"`), keep or remove them.
-6. Run `pnpm test`. It fails when a day can't be done, a meal is off its hours, or a name is misspelled, and says where.
+6. If a name is too long for the small strips (2 lines of 11 characters), add a `short` one by hand, such as `"short": "Giraldo Square"`.
+7. Run `pnpm test`. It fails when a day can't be done, a meal is off its hours, a traveler's ID is misspelled, or a name is too long for the small strips, and says where.
 
-The day changes on the trip's page, in its small strip at the top, on the map of the whole way, and in the copy people get from "Keep it as my trip", which appears once they move something.
+The day changes on the trip's page, in its small strip at the top, on the map of the whole way, and in the copy people get from "Keep it as my trip", which appears once they move something. The copy also gets the packing list, the expenses, and the bookings, which the page itself never contains.
 
 ### Trip files
 
@@ -79,7 +80,9 @@ The same format is used by "Download .json" and "Or open a trip file" in the app
 | --- | --- |
 | `detour` | Always `1` |
 | `name`, `summary`, `about` | `about` is only for people who read the file |
-| `timeZone`, `currency`, `rates` | Defaults for the trip. `rates` are typed by hand: `{ "EUR": "1.09" }` |
+| `finePrint` | 1 small line under the trip, such as what in it is made up |
+| `today` | The moment Today shows on the sample's page, and in a copy once the trip is over: `["2026-05-11", "11:30 AM"]` |
+| `timeZone`, `currency`, `rates` | Defaults for the trip. Currencies are ISO 4217 codes in use today (`src/lib/trip/currency.ts`). `rates` are typed by hand: `{ "EUR": "1.17" }` |
 | `getAroundBy`, `pace` | `transit`, `car`, `train`, `bike`…; `pace` 1 is normal, 0.7 suits a 5-year-old |
 | `travelers` | `id`, `name`, `role` (`planner` or `traveler`), `about` |
 | `days` | `date`, `title`, `note`, `starts`, `ends` (`"1:00 AM +1"` is after midnight), `stops` |
@@ -93,6 +96,7 @@ A stop can also have:
 
 | Field | Meaning |
 | --- | --- |
+| `short` | A name for the small strips, when the full one is too long for 2 lines. Without it, a long name ends in "…" |
 | `kind` | `sight`, `outdoors`, `food`, `shop`, `station`, `stay`, `other` |
 | `minutes` | How long you stay. 60 if left out |
 | `fixed` | A time that can't move, such as `"11:30 AM"` |
@@ -165,10 +169,10 @@ All from Wikimedia Commons, cropped and resized to WebP. Photos under CC BY-SA s
 | `mx-catedral` | Metropolitan Cathedral | [Catedral Metropolitana de la Ciudad de México 1.jpg](https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_la_Ciudad_de_M%C3%A9xico_1.jpg) | ProtoplasmaKid | CC BY-SA 4.0 |
 | `mx-coyoacan` | Coyoacán | [Fuente de los Coyotes (49571521677).jpg](https://commons.wikimedia.org/wiki/File:Fuente_de_los_Coyotes_%2849571521677%29.jpg) | Nan Palmero from San Antonio, TX, USA | CC BY 2.0 |
 | `mx-revolucion` | Monumento a la Revolución | [Monumento a la revolución2017.jpg](https://commons.wikimedia.org/wiki/File:Monumento_a_la_revoluci%C3%B3n2017.jpg) | Carlos Valenzuela | CC BY-SA 4.0 |
-| `mx-templo` | Templo Mayor | [Templo Mayor - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Templo_Mayor_-_panoramio.jpg) | Octavio Alonso Maya … | CC BY-SA 3.0 |
+| `mx-templo` | Templo Mayor | [Templo Mayor 2015 015.jpg](https://commons.wikimedia.org/wiki/File:Templo_Mayor_2015_015.jpg) | Mike Peel (www.mikepeel.net) | CC BY-SA 4.0 |
 | `mx-unam` | Central Library, UNAM | [MX MM CIUDAD UNIVERSITARIA - 50869245857 06.jpg](https://commons.wikimedia.org/wiki/File:MX_MM_CIUDAD_UNIVERSITARIA_-_50869245857_06.jpg) | Secretaría de Cultura CDMX | CC BY 2.0 |
 | `mx-vasconcelos` | Biblioteca Vasconcelos | [Biblioteca Vasconcelos, Ciudad de México, México, 2015-07-20, DD 16-18 HDR.JPG](https://commons.wikimedia.org/wiki/File:Biblioteca_Vasconcelos,_Ciudad_de_M%C3%A9xico,_M%C3%A9xico,_2015-07-20,_DD_16-18_HDR.JPG) | Diego Delso | CC BY-SA 4.0 |
-| `mx-xochimilco` | Xochimilco | [MX MM ENTREGA DEL PARQUE ECOLÓGICO XOCHIMILCO 36.jpg](https://commons.wikimedia.org/wiki/File:MX_MM_ENTREGA_DEL_PARQUE_ECOL%C3%93GICO_XOCHIMILCO_36.jpg) | Secretaría de Cultura CDMX | CC BY 2.0 |
+| `mx-xochimilco` | Xochimilco | [Trajineras en el embarcadero nuevo de Nativitas.jpg](https://commons.wikimedia.org/wiki/File:Trajineras_en_el_embarcadero_nuevo_de_Nativitas.jpg) | ProtoplasmaKid | CC BY-SA 4.0 |
 | `pt-alfama` | Alfama, Lisbon | [Lissabon - Santa Luzia - Alfama - 3.jpg](https://commons.wikimedia.org/wiki/File:Lissabon_-_Santa_Luzia_-_Alfama_-_3.jpg) | Ingo Mehling | CC BY-SA 4.0 |
 | `pt-almas` | Capela das Almas | [Capilla de las Almas, Oporto, Portugal, 2012-05-09, DD 03.JPG](https://commons.wikimedia.org/wiki/File:Capilla_de_las_Almas,_Oporto,_Portugal,_2012-05-09,_DD_03.JPG) | Diego Delso | CC BY-SA 3.0 |
 | `pt-almendres` | Almendres Cromlech | [Cromeleque dos Almendres - Southwest.jpg](https://commons.wikimedia.org/wiki/File:Cromeleque_dos_Almendres_-_Southwest.jpg) | Ingo Mehling | CC BY-SA 4.0 |

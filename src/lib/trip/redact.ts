@@ -19,7 +19,7 @@ export function forReader(doc: TripDoc): TripDoc {
   }
   const blur = (n: number) => Math.round(n * 50) / 50;
   const place = <T extends TripDoc['stops'][number] | TripDoc['ideas'][number]>(p: T) => ({
-    id: p.id, name: p.name, kind: p.kind, tz: p.tz, minutes: p.minutes,
+    id: p.id, name: p.name, short: p.short, kind: p.kind, tz: p.tz, minutes: p.minutes,
     lat: p.kind === 'stay' ? blur(p.lat) : p.lat,
     lng: p.kind === 'stay' ? blur(p.lng) : p.lng,
     address: p.kind === 'stay' ? '' : p.address,

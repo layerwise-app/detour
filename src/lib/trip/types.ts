@@ -28,6 +28,10 @@ export type Trip = {
   mode: Mode;
   /** 1 is a normal walking pace; 0.7 suits a 5-year-old. */
   pace: number;
+  /** 1 small line under the trip, such as what in it is made up. */
+  finePrint?: string | null;
+  /** The day and minute Today opens on once the trip is over. Sample trips have one. */
+  moment?: { date: string; min: number } | null;
 };
 
 export type Traveler = { id: string; name: string; role: Role; joined: boolean; left: boolean; about: string };
@@ -45,6 +49,8 @@ export type Day = {
 export type Place = {
   id: string;
   name: string;
+  /** A name of 1 or 2 short lines for the small strips. Without it, the full name is cut with "…". */
+  short?: string | null;
   kind: Kind;
   lat: number;
   lng: number;

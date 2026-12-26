@@ -106,6 +106,8 @@ export const trip = sqliteTable(
     rates: text('rates', { mode: 'json' }).$type<Record<string, string>>().notNull(),
     mode: text('mode').$type<Mode>().notNull(),
     pace: real('pace').notNull().default(1),
+    finePrint: text('fine_print'),
+    moment: text('moment', { mode: 'json' }).$type<{ date: string; min: number }>(),
     /** 128 random bits. Null while the reader link is off. */
     readerToken: text('reader_token').unique(),
     createdAt: integer('created_at', { mode: 'timestamp' })
@@ -153,6 +155,7 @@ const place = () => ({
   id: text('id').primaryKey(),
   tripId: tripRef(),
   name: text('name').notNull(),
+  short: text('short'),
   kind: text('kind').$type<Kind>().notNull(),
   lat: real('lat').notNull(),
   lng: real('lng').notNull(),

@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { dropIndex, layoutRibbon, legPath, northOn, spread, type RibbonSize } from '~/lib/ribbon';
+import { dropIndex, layoutRibbon, legPath, northOn, spread, STRIP_LINE, stripName, type RibbonSize } from '~/lib/ribbon';
 import { distanceText, compassWord } from '~/lib/trip/geo';
 import { dayShift, planDay, type Context, type DayPlan, type Timed } from '~/lib/trip/schedule';
 import { clockAt, duration, weekday } from '~/lib/trip/time';
@@ -435,7 +435,7 @@ function Flap({ plan, top, height, width, note, onSelect }: { plan: DayPlan; top
 }
 
 /** A whole day, small. Used side by side, like the strips on a map plate. */
-export function MiniRibbon({ plan, width = 118, scale = 0.5, names = 3 }: { plan: DayPlan; width?: number; scale?: number; names?: number }) {
+export function MiniRibbon({ plan, width = 118, scale = 0.5, names = 3, now }: { plan: DayPlan; width?: number; scale?: number; names?: number; /** Draws the clock as a line across the strip. */ now?: number }) {
   const size = useMemo(() => ({ width, scale, center: width / 2, swing: width * 0.17, label: 0 }), [width, scale]);
   const layout = useMemo(() => layoutRibbon(plan, size), [plan, size]);
   const h = Math.min(layout.height, layout.height + 0) + 14;
@@ -445,7 +445,7 @@ export function MiniRibbon({ plan, width = 118, scale = 0.5, names = 3 }: { plan
     const worth = plan.items.filter((i) => i.stop.kind !== 'stay' && i.stop.kind !== 'food')
       .sort((a, b) => b.stop.minutes - a.stop.minutes).slice(0, names).sort((a, b) => a.startAt - b.startAt);
     const at = spread(worth.map((i) => ({ at: (by.get(i.stop.id)!.start + by.get(i.stop.id)!.end) / 2, size: 25 })), 0, layout.height);
-    return worth.map((i, n) => ({ id: i.stop.id, name: shorten(i.stop.name), y: at[n]!, side: by.get(i.stop.id)!.x > 0 ? -1 : 1 }));
+    return worth.map((i, n) => ({ id: i.stop.id, name: stripName(i.stop), y: at[n]!, side: by.get(i.stop.id)!.x > 0 ? -1 : 1 }));
     // `by` is rebuilt with `layout`.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [plan, layout, names]);
@@ -471,21 +471,12 @@ export function MiniRibbon({ plan, width = 118, scale = 0.5, names = 3 }: { plan
       })}
       {labels.map((l) => (
         <text key={l.id} className='mini-name' x={size.center + by.get(l.id)!.x + l.side * 12} y={down(l.y)} textAnchor={l.side < 0 ? 'end' : 'start'}>
-          {l.name.map((line, n) => <tspan key={line} x={size.center + by.get(l.id)!.x + l.side * 12} dy={n ? 11 : l.name.length > 1 ? -2 : 4}>{line}</tspan>)}
+          {l.name.map((line, n) => <tspan key={n} textLength={line.length > STRIP_LINE ? 53 : undefined} lengthAdjust='spacingAndGlyphs' x={size.center + by.get(l.id)!.x + l.side * 12} dy={n ? 11 : l.name.length > 1 ? -2 : 4}>{line}</tspan>)}
         </text>
       ))}
+      {now !== undefined && <path className='mini-now' d={`M0 ${down(Math.max(0, ((now - plan.startAt) / 60000) * scale))}H${width}`} stroke='var(--ink)' strokeWidth='2.5' />}
     </svg>
   );
-}
-
-function shorten(name: string): string[] {
-  const words = name.replace(/\s*\(.*\)|,.*$/g, '').split(' ').filter((w) => !/^(de|da|do|the|of)$/i.test(w));
-  const lines: string[] = [];
-  for (const w of words) {
-    if (lines.length && (lines.at(-1)! + ' ' + w).length <= 9) lines[lines.length - 1] += ` ${w}`;
-    else lines.push(w);
-  }
-  return lines.slice(0, 2);
 }
 
 /** Where something held at `clientY` would land on a strip that is on the page. */

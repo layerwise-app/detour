@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { cleanLine, cleanText } from './clean';
+import { isCurrency, notACurrency } from './currency';
 import { isDate, isTimeZone } from './time';
 import { KINDS, MODES, type EntityName } from './types';
 
@@ -16,7 +17,7 @@ const tz = z.string().max(64).refine(isTimeZone, 'Not a time zone');
 const minuteOfDay = z.number().int().min(0).max(2880);
 const lat = z.number().min(-90).max(90);
 const lng = z.number().min(-180).max(180);
-const currency = z.string().regex(/^[A-Z]{3}$/, 'Use a 3-letter currency code');
+const currency = z.string().refine(isCurrency, { error: (issue) => notACurrency(String(issue.input)) });
 export const rate = z.string().regex(/^\d{1,9}(\.\d{1,10})?$/, 'Type a rate such as 0.0502');
 
 const beside = z.object({
@@ -24,7 +25,7 @@ const beside = z.object({
 });
 
 const place = {
-  id, name: named(), kind: z.enum(KINDS), lat, lng, tz, address: line(240),
+  id, name: named(), short: line(28).nullish(), kind: z.enum(KINDS), lat, lng, tz, address: line(240),
   minutes: z.number().int().min(0).max(1440),
   opens: minuteOfDay.nullable(), closes: minuteOfDay.nullable(),
   meal: z.enum(['breakfast', 'lunch', 'dinner']).nullable(),
@@ -34,8 +35,9 @@ const place = {
 export const schemas = {
   trip: z.object({
     id, name: named(80), summary: text(600), currency,
-    rates: z.record(z.string().regex(/^[A-Z]{3}$/), rate), mode: z.enum(MODES),
-    pace: z.number().min(0.3).max(2)
+    rates: z.record(currency, rate), mode: z.enum(MODES),
+    pace: z.number().min(0.3).max(2),
+    finePrint: line(200).nullish(), moment: z.object({ date, min: minuteOfDay }).nullish()
   }),
   traveler: z.object({
     id, name: named(60), role: z.enum(['planner', 'traveler']), joined: z.boolean(),

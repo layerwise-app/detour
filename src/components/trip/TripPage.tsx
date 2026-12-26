@@ -10,8 +10,10 @@ import { contextOf, planDay, stopsOf } from '~/lib/trip/schedule';
 import { clockAt, dateRange, duration, shortDate, weekday } from '~/lib/trip/time';
 import { tooMuch } from '~/lib/trip/toomuch';
 import type { Day, Idea, Photo, TripDoc } from '~/lib/trip/types';
+import { Headline } from './Headline';
 import { Picture } from './Picture';
 import { Tally } from './Tally';
+import { TodayDemo } from './TodayDemo';
 import { Verdict } from './Verdict';
 
 /**
@@ -35,6 +37,7 @@ export function TripPage({ doc: original, token, hero, onKeep }: { doc: TripDoc;
     });
   const { trip } = original;
   const heroPhoto = original.photos.find((p) => p.key === `sample:${hero}`) ?? original.photos[0];
+  const live = onKeep && trip.moment ? plans.find((p) => p.day.date === trip.moment!.date) : undefined;
   const people = original.travelers.filter((t) => !t.left);
   const dates = days.length ? dateRange(days[0]!.date, days.at(-1)!.date) : '';
 
@@ -48,9 +51,11 @@ export function TripPage({ doc: original, token, hero, onKeep }: { doc: TripDoc;
           </figure>
         )}
         <div className='plate-title'>
-          <h1>{trip.name.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className='whole'>{w}</span> : w))}</h1>
+          {onKeep && <p className='plate-what'>Detour is a group trip planner. You can change this finished sample.</p>}
+          <h1><Headline text={trip.name} /></h1>
           <p className='plate-dates'>{dates}</p>
           <p>{trip.summary}</p>
+          {trip.finePrint && <p className='fine'>{trip.finePrint}</p>}
         </div>
         <nav className='plate-strips' aria-label='Days' data-few={plans.length <= 6 ? '' : undefined}>
           {plans.map((p, i) => (
@@ -79,6 +84,8 @@ export function TripPage({ doc: original, token, hero, onKeep }: { doc: TripDoc;
           })}
         </dl>
       </section>
+
+      {live && <TodayDemo key={live.day.id} plan={live} min={trip.moment!.min} />}
 
       {days.map((d, i) => (
         <DaySpread key={d.id} n={i + 1} day={plans[i]!.day} doc={doc} act={act} token={token} first={i === 0} skipPhoto={heroPhoto?.id} />
@@ -202,7 +209,7 @@ function DaySpread({ n, day, doc, act, token, first, skipPhoto }: { n: number; d
     <section className='spread' id={`day-${n}`} aria-labelledby={`day-${n}-title`} style={{ '--strip': `${height + 60}px` } as CSSProperties}>
       <header className='spread-head'>
         <p className='spread-date'>Day {n}, {weekday(day.date)} {shortDate(day.date)}</p>
-        <h2 id={`day-${n}-title`}>{day.title}</h2>
+        <h2 id={`day-${n}-title`}><Headline text={day.title} /></h2>
         {day.note && <p>{day.note}</p>}
         <p className='fine'>{facts.length ? `${String(facts[0]).replace(/^a/, 'A')}${facts[1] ? `, ${facts[1]}` : ''}.` : ''}</p>
       </header>
@@ -278,7 +285,6 @@ export function Credits({ photos }: { photos: Photo[] }) {
     <details className='credits'>
       <summary>Photo credits</summary>
       <ul>{credited.map((p) => <li key={p.id}>{p.caption || p.alt}: {p.credit}</li>)}</ul>
-      <p>People, places to stay, and restaurants in the sample trips are fictional.</p>
     </details>
   );
 }
@@ -291,7 +297,7 @@ export function OtherTrips({ trips }: { trips: { slug: string; to: string; name:
         {trips.map((t) => (
           <Link key={t.slug} to={t.to as '/'} className='other'>
             {t.photo && <Picture photo={t.photo} sizes='(min-width: 900px) 60vw, 100vw' />}
-            <span className='other-words'><span className='other-name'>{t.name}</span><span>{t.dates}. {t.summary}</span></span>
+            <span className='other-words'><span className='other-name'><Headline text={t.name} /></span><span>{t.dates}. {t.summary}</span></span>
           </Link>
         ))}
       </div>

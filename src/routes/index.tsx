@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { OtherTrips, TripPage } from '~/components/trip/TripPage';
 import { SiteFooter, SiteHeader } from '~/components/site/Frame';
-import { freshCopy, keepLocal } from '~/client/keep';
+import { useKeepSample } from '~/client/use-keep-sample';
 import { config } from '~/config';
 import { site, siteUrl } from '~/lib/site';
 import { getLanding } from '~/server/functions';
@@ -21,17 +21,13 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const { doc, others } = Route.useLoaderData();
-  const navigate = useNavigate();
+  const keep = useKeepSample(config.samples[0]);
   return (
     <>
       <SiteHeader />
       <TripPage
         doc={doc} hero='pt-dom-luis'
-        onKeep={(mine) => {
-          const copy = freshCopy(mine);
-          const id = keepLocal(copy, copy.travelers.find((t) => t.role === 'planner')!.id);
-          if (id) void navigate({ to: '/t/$tripId', params: { tripId: id } });
-        }}
+        onKeep={keep}
       />
       <OtherTrips trips={others} />
       <SiteFooter />

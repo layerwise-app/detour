@@ -9,7 +9,7 @@ import { sendCode as code } from './account';
 import { AppError } from './context';
 import { requestContext } from './request.server';
 import { findPlaces as search } from './places';
-import { sampleDoc } from './samples';
+import { sampleDoc, wholeSample } from './samples';
 import * as trips from './trips';
 
 const tripId = z.string().min(1).max(64);
@@ -101,6 +101,11 @@ export const uploadPhoto = createServerFn({ method: 'POST' })
 export const getSample = createServerFn({ method: 'GET' })
   .validator(z.object({ slug: z.string().max(40) }))
   .handler(({ data }) => sampleDoc(data.slug));
+
+/** The whole sample, for the copy someone keeps. Asked for when they press the button, never part of a page. */
+export const getWholeSample = createServerFn({ method: 'GET' })
+  .validator(z.object({ slug: z.string().max(40) }))
+  .handler(({ data }) => wholeSample(data.slug));
 
 /** The landing page: the first sample in full, and a line about each of the others. */
 export const getLanding = createServerFn({ method: 'GET' }).handler(() => {

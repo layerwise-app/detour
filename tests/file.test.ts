@@ -52,6 +52,22 @@ describe('trip files', () => {
   });
 });
 
+describe('newer fields', () => {
+  it('go out and come back: short names, the small line, and the moment for Today', () => {
+    const doc = readTripFile(sample, ids());
+    const back = readTripFile(writeTripFile(doc), ids());
+    expect(back.trip.moment).toEqual({ date: '2026-05-11', min: 690 });
+    expect(back.trip.finePrint).toBe(doc.trip.finePrint);
+    expect(back.stops.map((s) => s.short)).toEqual(doc.stops.map((s) => s.short));
+  });
+  it('a new name drops the old short one', () => {
+    const doc = readTripFile(sample, ids());
+    const s = doc.stops.find((x) => x.short)!;
+    const renamed = applyOp(doc, { t: 'set', entity: 'stop', id: s.id, fields: { name: 'Somewhere else' } }, { id: '', role: 'planner' });
+    expect(renamed.stops.find((x) => x.id === s.id)!.short).toBeNull();
+  });
+});
+
 describe('photos', () => {
   const bytes = (...parts: (number[] | string)[]) => Uint8Array.from(parts.flatMap((p) => (typeof p === 'string' ? [...p].map((c) => c.charCodeAt(0)) : p)));
   it('knows 3 formats by content, not by name', () => {

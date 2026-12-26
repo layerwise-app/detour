@@ -114,7 +114,7 @@ const patch = <T extends { id: string }>(rows: T[], id: string, fields: Partial<
   rows.map((r) => (r.id === id ? { ...r, ...fields } : r));
 
 const placeOf = (p: Place): Place => ({
-  id: p.id, name: p.name, kind: p.kind, lat: p.lat, lng: p.lng, tz: p.tz, address: p.address,
+  id: p.id, name: p.name, short: p.short, kind: p.kind, lat: p.lat, lng: p.lng, tz: p.tz, address: p.address,
   minutes: p.minutes, opens: p.opens, closes: p.closes, meal: p.meal, note: p.note,
   notePrivate: p.notePrivate, addedBy: p.addedBy
 });
@@ -172,6 +172,8 @@ export function applyOp(doc: TripDoc, op: Op, actor: Actor): TripDoc {
       const rows = doc[key] as Item[];
       if (!rows.some((r) => r.id === op.id)) no('Someone removed that in the meantime.');
       if (op.entity === 'stop') refs(doc, fields);
+      // A short name belongs to the name it was written for.
+      if ((op.entity === 'stop' || op.entity === 'idea') && 'name' in fields && !('short' in fields)) Object.assign(fields, { short: null });
       if (op.entity === 'expense') money(doc, fields);
       if (op.entity === 'traveler' && 'role' in fields && fields.role !== 'planner') keepPlanner(doc, op.id);
       if (op.entity === 'day' && 'date' in fields && doc.days.some((d) => d.id !== op.id && d.date === fields.date))

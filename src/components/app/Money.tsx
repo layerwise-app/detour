@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTrip } from '~/client/use-trip';
+import { isCurrency, notACurrency } from '~/lib/trip/currency';
 import { ledger, money, minorDigits, parseAmount, toHome } from '~/lib/trip/money';
 import { shortDate } from '~/lib/trip/time';
 import type { Expense } from '~/lib/trip/types';
@@ -82,17 +83,18 @@ function Rates() {
 function BillForm({ row, onClose }: { row: Expense | null; onClose: () => void }) {
   const { doc, me, act, planner } = useTrip();
   const people = doc.travelers.filter((t) => !t.left || row?.splitWith.includes(t.id) || row?.paidBy === t.id);
-  const [error, setError] = useState('');
+  const [error, setError] = useState<{ at: 'amount' | 'currency' | 'who'; text: string } | null>(null);
+  const wrong = (at: 'amount' | 'currency' | 'who') => (error?.at === at ? error.text : undefined);
   const days = doc.days.map((d) => d.date).sort();
   const today = new Date().toLocaleDateString('en-CA');
   const last = row ?? doc.expenses.at(-1);
   const save = (f: FormData) => {
     const currency = String(f.get('currency')).trim().toUpperCase();
-    if (!/^[A-Z]{3}$/.test(currency)) return setError('Use a 3-letter currency code, such as EUR or MXN.');
+    if (!isCurrency(currency)) return setError({ at: 'currency', text: notACurrency(currency) });
     const amount = parseAmount(String(f.get('amount')), currency);
-    if (amount === null) return setError(`Type an amount such as ${minorDigits(currency) ? '24.50' : '2450'}.`);
+    if (amount === null) return setError({ at: 'amount', text: `Type an amount such as ${minorDigits(currency) ? '24.50' : '2450'}.` });
     const next = { title: String(f.get('title')).trim(), amount, currency, date: String(f.get('date')), paidBy: String(f.get('paidBy') ?? me), splitWith: people.filter((p) => f.get(`with-${p.id}`)).map((p) => p.id) };
-    if (!next.splitWith.length) return setError('Pick at least 1 person who shares it.');
+    if (!next.splitWith.length) return setError({ at: 'who', text: 'Pick at least 1 person who shares it.' });
     const same = (k: keyof typeof next) => JSON.stringify(row?.[k]) === JSON.stringify(next[k]);
     const fields = Object.fromEntries(Object.entries(next).filter(([k]) => !same(k as keyof typeof next)));
     const ok = row ? act(Object.keys(fields).length ? { t: 'set', entity: 'expense', id: row.id, fields } : []) : act({ t: 'add', entity: 'expense', item: { id: crypto.randomUUID(), ...next } });
@@ -103,8 +105,8 @@ function BillForm({ row, onClose }: { row: Expense | null; onClose: () => void }
       <form className='form' onSubmit={(e) => { e.preventDefault(); save(new FormData(e.currentTarget)); }}>
         <Field label='What for'>{(id) => <input id={id} name='title' className='input' required maxLength={120} defaultValue={row?.title} autoComplete='off' autoFocus />}</Field>
         <div className='row'>
-          <Field label='Amount'>{(id) => <input id={id} name='amount' className='input' inputMode='decimal' required defaultValue={row ? (row.amount / 10 ** minorDigits(row.currency)).toFixed(minorDigits(row.currency)) : ''} autoComplete='off' />}</Field>
-          <Field label='Currency'>{(id) => <input id={id} name='currency' className='input' required maxLength={3} list='currencies' defaultValue={last?.currency ?? doc.trip.currency} autoCapitalize='characters' autoComplete='off' />}</Field>
+          <Field label='Amount' error={wrong('amount')}>{(id, more) => <input id={id} aria-describedby={more} aria-invalid={Boolean(more)} name='amount' className='input' inputMode='decimal' required defaultValue={row ? (row.amount / 10 ** minorDigits(row.currency)).toFixed(minorDigits(row.currency)) : ''} autoComplete='off' />}</Field>
+          <Field label='Currency' error={wrong('currency')}>{(id, more) => <input id={id} aria-describedby={more} aria-invalid={Boolean(more)} name='currency' className='input' required maxLength={3} list='currencies' defaultValue={last?.currency ?? doc.trip.currency} autoCapitalize='characters' autoComplete='off' />}</Field>
           <datalist id='currencies'>{[...new Set([doc.trip.currency, ...Object.keys(doc.trip.rates), 'USD', 'EUR', 'GBP', 'MXN', 'ISK', 'JPY', 'CAD'])].map((c) => <option key={c} value={c} />)}</datalist>
         </div>
         <div className='row'>
@@ -112,7 +114,7 @@ function BillForm({ row, onClose }: { row: Expense | null; onClose: () => void }
           <Field label='Date'>{(id) => <input id={id} name='date' type='date' className='input' required defaultValue={row?.date ?? (days[0] && (today < days[0] || today > days.at(-1)!) ? days[0] : today)} />}</Field>
         </div>
         <fieldset className='field'><legend>Shared by</legend><div className='checks'>{people.map((p) => <Check key={p.id} name={`with-${p.id}`} label={p.name} checked={row ? row.splitWith.includes(p.id) : true} />)}</div></fieldset>
-        {error && <p className='error' role='alert'>{error}</p>}
+        {wrong('who') && <p className='error' role='alert'>{wrong('who')}</p>}
         <div className='row'><button type='submit' className='btn btn-go'>Save</button>{row && <Sure label='Delete' question='Delete this expense?' yes='Delete' onYes={() => { if (act({ t: 'remove', entity: 'expense', id: row.id })) onClose(); }} />}</div>
       </form>
     </Dialog>

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import type { Photo, TripDoc } from '~/lib/trip/types';
 import { dateRange, shortDate, weekday } from '~/lib/trip/time';
+import { Headline } from './Headline';
 import { Picture } from './Picture';
 
 /** The trip, afterwards: photos in the order they happened, each at its own size. */
@@ -38,7 +39,7 @@ export function PhotoPage({ doc, token, onOpen, bare }: { doc: TripDoc; token?: 
   return (
     <main className='trip'>
       <header className='roll-head'>
-        <h1>{doc.trip.name}</h1>
+        <h1><Headline text={doc.trip.name} /></h1>
         <p className='plate-dates'>{dates.length ? dateRange(dates[0]!, dates.at(-1)!) : ''}</p>
         <p>{doc.trip.summary}</p>
         <p>{doc.travelers.filter((t) => !t.left).map((t) => t.name).join(', ')}</p>

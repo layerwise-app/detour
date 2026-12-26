@@ -9,6 +9,7 @@ import { Sheet } from '~/components/site/Sheet';
 import { SHEET } from '~/components/site/sheet-photos';
 import { config } from '~/config';
 import { useSession } from '~/lib/auth-client';
+import { isCurrency, notACurrency } from '~/lib/trip/currency';
 import { readTripFile, TripFileError } from '~/lib/trip/file';
 import { cleanLine } from '~/lib/trip/clean';
 import { addDays, daysBetween, isDate } from '~/lib/trip/time';
@@ -26,6 +27,7 @@ function NewTrip() {
   const navigate = useNavigate();
   const { data: session } = useSession();
   const [error, setError] = useState('');
+  const [moneyError, setMoneyError] = useState('');
   const [fileError, setFileError] = useState('');
   const [mode, setMode] = useState<Mode>('transit');
   const [from, setFrom] = useState(() => addDays(new Date().toLocaleDateString('en-CA'), 30));
@@ -51,7 +53,7 @@ function NewTrip() {
     const others = text('others').split(/[,\n]/).map((n) => cleanLine(n, 60)).filter(Boolean);
     if (others.length + 1 > config.limits.travelers) return setError(`A trip holds ${config.limits.travelers} people.`);
     const currency = text('currency').toUpperCase();
-    if (!/^[A-Z]{3}$/.test(currency)) return setError('Use a 3-letter currency code, such as USD.');
+    if (!isCurrency(currency)) return setMoneyError(notACurrency(currency));
     const doc = emptyDoc({ id: id(), name: cleanLine(text('name'), 80), summary: '', currency, rates: {}, mode, pace: 1 });
     const me = id();
     doc.travelers = [{ id: me, name: cleanLine(text('me'), 60) || 'Me', role: 'planner', joined: false, left: false, about: '' },
@@ -83,7 +85,7 @@ function NewTrip() {
         <Field label='Who else is coming? (optional)' hint='Names, with commas. You can invite them later.'>{(fid, more) => <input id={fid} aria-describedby={more} name='others' className='input' placeholder='Ana, Theo, Sam' autoComplete='off' />}</Field>
         <div className='row'>
           <Pick label='When it is too far to walk' value={mode} options={MODE_NAMES.filter(([m]) => m !== 'walk' && m !== 'flight' && m !== 'ferry')} onSave={setMode} />
-          <Field label='Home currency'>{(fid) => <input id={fid} name='currency' className='input' defaultValue='USD' maxLength={3} required autoCapitalize='characters' autoComplete='off' />}</Field>
+          <Field label='Home currency' error={moneyError}>{(fid, more) => <input id={fid} aria-describedby={more} aria-invalid={Boolean(more)} onChange={() => setMoneyError('')} name='currency' className='input' defaultValue='USD' maxLength={3} required autoCapitalize='characters' autoComplete='off' />}</Field>
         </div>
         {error && <p className='error' role='alert'>{error}</p>}
         <button type='submit' className='btn btn-go'>Start planning</button>

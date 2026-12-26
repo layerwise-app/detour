@@ -34,6 +34,24 @@ export type RibbonLayout = {
 };
 
 const MIN = 60000;
+/** Letters that fit beside a small strip. A single long word may be longer and is set narrower. */
+export const STRIP_LINE = 11;
+const LONG_WORD = 15;
+
+/** A place's name on a small strip: whole words on 1 or 2 lines, or "…" at the end. Words are never left out of the middle. */
+export function stripName({ name, short }: { name: string; short?: string | null }): string[] {
+  const cut = (text: string) => `${text.slice(0, STRIP_LINE - 1).replace(/[\s,.;:-]+$/, '')}…`;
+  const fits = (line: string) => line.length <= STRIP_LINE || (line.length <= LONG_WORD && !line.includes(' '));
+  const words = (short || name).trim().split(/\s+/);
+  const lines: string[] = [];
+  for (const [i, word] of words.entries()) {
+    const last = lines.at(-1);
+    if (last && `${last} ${word}`.length <= STRIP_LINE) lines[lines.length - 1] = `${last} ${word}`;
+    else if (lines.length < 2) lines.push(word);
+    else return [lines[0]!, cut(`${last} ${words.slice(i).join(' ')}`)];
+  }
+  return lines.map((l) => (fits(l) ? l : cut(l)));
+}
 
 export function sideOf(a: Point, b: Point, thing: Point): { side: -1 | 1; along: number } {
   const k = Math.cos((a.lat * Math.PI) / 180);

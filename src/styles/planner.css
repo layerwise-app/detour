@@ -132,7 +132,7 @@
 
 /* Pages of lists */
 .page { width: 100%; max-width: 1180px; margin: 0 auto; padding: 38px 28px 90px; }
-.page h1 { font-size: clamp(48px, 6vw, 84px); line-height: 0.88; font-weight: 800; font-stretch: 62%; letter-spacing: -0.014em; margin: 0 0 12px; }
+.page h1 { font-size: clamp(48px, 6vw, 84px); line-height: 0.88; font-weight: 800; font-stretch: 62%; letter-spacing: -0.005em; margin: 0 0 12px; }
 .page h2 { font-size: 28px; line-height: 1; font-weight: 800; font-stretch: 66%; margin: 0 0 12px; }
 .page h2.gap, .gap { margin-top: 38px; }
 .page h3 { font-size: 20px; font-weight: 730; line-height: 1.15; margin: 0; }
@@ -209,7 +209,7 @@
 .roll-photos .text-btn { font-size: 15px; }
 .trip > .roll { padding: 0 28px; }
 .roll-head { padding: 44px 28px 40px; }
-.roll-head h1 { font-size: clamp(62px, 10vw, 168px); line-height: 0.84; font-weight: 800; font-stretch: 62%; letter-spacing: -0.02em; margin: 0 0 18px; }
+.roll-head h1 { font-size: clamp(62px, 10vw, 168px); line-height: 0.86; font-weight: 800; font-stretch: 62%; letter-spacing: -0.008em; margin: 0 0 18px; }
 .roll-head p { font-size: 20px; line-height: 1.4; margin: 0 0 6px; max-width: 60ch; }
 .roll-head .plate-dates { font-weight: 750; }
 .trip > .roll h2 { font-size: clamp(34px, 4vw, 54px); font-weight: 800; font-stretch: 64%; line-height: 0.95; }
@@ -217,13 +217,15 @@
 .site-nav button[aria-pressed='true'] { box-shadow: inset 0 -4px 0 var(--route); }
 
 /* On the trip: black on white, as large as it goes */
-.today { padding: 26px 28px 70px; max-width: 860px; width: 100%; margin: 0 auto; color: #000; }
+.today { container-type: inline-size; padding: 26px 28px 70px; max-width: 860px; width: 100%; margin: 0 auto; color: #000; }
 .today p { margin: 0; }
 .today-day { font-size: 20px; font-weight: 650; }
+.today-note { background: var(--town); padding: 10px 14px 12px; margin: 0 0 18px !important; font-size: 17px; line-height: 1.35; font-weight: 600; }
+.today-day + .today-big { margin-top: 20px; }
 .today-label { font-size: 24px; font-weight: 800; color: var(--route); margin-top: 20px !important; }
-.today-big { font-size: clamp(54px, 15vw, 118px); line-height: 0.86; font-weight: 850; font-stretch: 62%; letter-spacing: -0.012em; margin: 0 0 18px; text-wrap: balance; overflow-wrap: break-word; }
+.today-big { font-size: clamp(46px, 16cqi, 118px); line-height: 0.88; font-weight: 850; font-stretch: 62%; letter-spacing: -0.004em; margin: 0 0 18px; text-wrap: balance; overflow-wrap: break-word; }
 .today-leave { background: #000; color: #fff; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 12px 16px 14px; font-size: 25px; font-weight: 700; line-height: 1.1; }
-.today-leave strong { font-size: clamp(52px, 14vw, 88px); font-weight: 850; font-stretch: 64%; line-height: 0.95; font-variant-numeric: tabular-nums; flex-basis: 100%; }
+.today-leave strong { font-size: clamp(50px, 15cqi, 88px); font-weight: 850; font-stretch: 64%; line-height: 0.95; font-variant-numeric: tabular-nums; flex-basis: 100%; }
 .today-leave em { font-style: normal; color: var(--town); font-size: 30px; }
 .today-leave[data-now] { background: var(--route); }
 .today-leave[data-now] em { color: #fff; }

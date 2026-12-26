@@ -195,6 +195,7 @@ export function Planner({ date, onDate }: { date?: string; onDate: (date: string
   );
   const verdict = <Verdict doc={doc} plan={plan} onOffer={(o) => act(offerOps(doc, day.id, o.change))} />;
   const waiting = doc.ideas.filter((i) => i.status === 'waiting');
+  const fine = doc.trip.finePrint && <p className='fine'>{doc.trip.finePrint}</p>;
 
   return (
     <main className='plan' data-dragging={moving ? '' : undefined}>
@@ -207,7 +208,7 @@ export function Planner({ date, onDate }: { date?: string; onDate: (date: string
             {!stops.length && <EmptyDay />}
           </div>
           <div className='plan-side' data-ideas='' data-over={over === 'ideas' ? '' : undefined}>
-            {editor ?? <><div><DayHead day={day} n={n} onGo={onDate} />{verdict}</div>{adder}{ideas}</>}
+            {editor ?? <><div><DayHead day={day} n={n} onGo={onDate} />{verdict}{fine}</div>{adder}{ideas}</>}
           </div>
         </div>
       ) : (
@@ -220,7 +221,7 @@ export function Planner({ date, onDate }: { date?: string; onDate: (date: string
           </div>
           {view === 'strip' && (
             <>
-              <div className='plan-verdict'>{verdict}</div>
+              <div className='plan-verdict'>{verdict}{fine}</div>
               <div className='plan-strip'>{strip}{!stops.length && <EmptyDay />}</div>
               {waiting.length > 0 && (
                 <div className='tray' data-ideas='' data-over={over === 'ideas' ? '' : undefined}>

@@ -31,3 +31,29 @@ export function freshCopy(doc: TripDoc, newId = () => crypto.randomUUID() as str
   out.packing = doc.packing.map((p) => ({ ...p, id: id(p.id), travelerId: id(p.travelerId) }));
   return out;
 }
+
+/**
+ * Pages show samples without their private parts. This puts packing, expenses,
+ * bookings, and addresses into the visitor's version, and leaves the order and
+ * the places as the visitor left them.
+ */
+export function withPrivateParts(mine: TripDoc, whole: TripDoc): TripDoc {
+  const from = new Map([...whole.stops, ...whole.ideas].map((p) => [p.id, p]));
+  const typed = new Map(whole.stops.map((s) => [s.id, s.travelMinutes]));
+  const place = <T extends TripDoc['stops'][number] | TripDoc['ideas'][number]>(p: T): T => {
+    const w = from.get(p.id);
+    return w ? { ...p, lat: w.lat, lng: w.lng, address: w.address, note: w.note, notePrivate: w.notePrivate } : p;
+  };
+  return {
+    ...mine,
+    trip: { ...mine.trip, rates: whole.trip.rates },
+    days: mine.days.map((d) => {
+      const w = whole.days.find((x) => x.id === d.id);
+      return w ? { ...d, note: w.note, notePrivate: w.notePrivate } : d;
+    }),
+    // Times to a hidden address were filled in for the page. Here they can be worked out again.
+    stops: mine.stops.map((s) => ({ ...place(s), travelMinutes: typed.get(s.id) === null ? null : s.travelMinutes })),
+    ideas: mine.ideas.map(place),
+    stays: whole.stays, transports: whole.transports, expenses: whole.expenses, packing: whole.packing
+  };
+}

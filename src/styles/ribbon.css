@@ -99,7 +99,7 @@ button.ribbon-label:hover .ribbon-name { text-decoration: underline; text-decora
 .flap-words button { font: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; background: none; border: 0; padding: 3px 0; cursor: pointer; color: inherit; }
 
 .mini { display: block; }
-.mini-name { font: 650 10.5px var(--type-road); font-stretch: 66%; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.mini-name { font: 650 10.5px var(--type-road); font-stretch: 66%; word-spacing: 0.12em; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
 
 @media (max-width: 720px) {
   .ribbon-name { font-size: 16px; }

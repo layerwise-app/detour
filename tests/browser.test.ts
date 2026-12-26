@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { freshCopy } from '~/client/keep';
 import { safeNext } from '~/client/next';
 import { TripStore, type Notice, type Remote } from '~/client/trip-store';
 import { adoptAll, Vault } from '~/client/vault';
 import type { TripDoc } from '~/lib/trip/types';
+import { wholeSample } from '~/server/samples';
 import * as s from '~/server/trips';
 import { north, stop, trip, world } from './helpers';
 
@@ -115,6 +117,15 @@ describe('signing up', () => {
     const back = await s.getTrip(w.ctx('ana'), { tripId: 'two' });
     expect(back.doc.stops).toHaveLength(3);
     expect(back.role).toBe('planner');
+  });
+  it('keeps everything a sample brings along: the moment for Today, the small line, and short names', async () => {
+    const copy = freshCopy(wholeSample('portugal')!);
+    await s.adoptTrip(w.ctx('ana'), { doc: copy, me: copy.travelers[0]!.id });
+    const { doc: back } = await s.getTrip(w.ctx('ana'), { tripId: copy.trip.id });
+    expect(back.trip).toMatchObject({ moment: { date: '2026-05-11', min: 690 }, finePrint: copy.trip.finePrint, rates: { EUR: '1.17' } });
+    const shorts = (d: TripDoc) => Object.fromEntries([...d.stops, ...d.ideas].map((x) => [x.id, x.short ?? null]));
+    expect(shorts(back)).toEqual(shorts(copy));
+    expect([back.expenses.length, back.packing.length]).toEqual([8, 10]);
   });
   it('survives an answer that got lost: the second try finds the first copy', async () => {
     const vault = new Vault(new Shelf());
